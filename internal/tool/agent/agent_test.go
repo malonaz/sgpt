@@ -30,9 +30,11 @@ type fakeAgent struct {
 	// unread counts delivered messages no generation has consumed yet.
 	unread  int
 	pending []chan tool.TurnOutcome
+	// inbox is closed, and replaced, whenever a message is delivered.
+	inbox chan struct{}
 }
 
-func newFakeAgent() *fakeAgent { return &fakeAgent{chat: &aipb.Chat{}} }
+func newFakeAgent() *fakeAgent { return &fakeAgent{chat: &aipb.Chat{}, inbox: make(chan struct{})} }
 
 func (a *fakeAgent) Chat() *aipb.Chat     { return a.chat }
 func (a *fakeAgent) AwaitingReview() bool { return false }
@@ -44,6 +46,8 @@ func (a *fakeAgent) Deliver(message *aipb.Message) (<-chan tool.TurnOutcome, err
 	defer a.mu.Unlock()
 	a.delivered = append(a.delivered, text)
 	a.unread++
+	close(a.inbox)
+	a.inbox = make(chan struct{})
 	outcomeCh := make(chan tool.TurnOutcome, 1)
 	if a.reply != nil {
 		outcomeCh <- a.reply(text)
@@ -59,16 +63,17 @@ func (a *fakeAgent) Caller() tool.Caller {
 	return tool.Caller{Chat: a.chat.GetName(), Depth: a.depth, Tools: a.tools, Agent: a}
 }
 
-// Inbox is closed while a message is unread, like a session's; tests block
-// on it only once something is.
+// Inbox is closed while a message is unread, or once one is delivered, like a
+// session's.
 func (a *fakeAgent) Inbox() <-chan struct{} {
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	inbox := make(chan struct{})
 	if a.unread > 0 {
-		close(inbox)
+		closed := make(chan struct{})
+		close(closed)
+		return closed
 	}
-	return inbox
+	return a.inbox
 }
 
 // consume marks the delivered messages as read by a generation.
