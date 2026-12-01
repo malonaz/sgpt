@@ -1,8 +1,16 @@
+# Descriptor set with source info, embedded in the binary so tool schemas can
+# be built via reflection with proto comments as descriptions.
+proto_descriptor_set(
+    name = "descriptor_set",
+    srcs = ["//sgpt/v1"],
+    deps = ["//sgpt/v1"],
+)
+
 # The descriptor set and its Go embed shim, mirrored into genproto so plain
 # `go build` works without please.
 genrule(
     name = "srcs",
-    srcs = ["//sgpt/v1:descriptor_set"],
+    srcs = [":descriptor_set"],
     outs = [
         "descriptor_set.bin",
         "descriptor_set.go",
@@ -30,6 +38,8 @@ EOF
     ],
 )
 
+# niwa cannot see the Go file :srcs generates.
+# keep
 go_library(
     name = "descriptor",
     srcs = [":srcs"],

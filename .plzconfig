@@ -1,5 +1,5 @@
 [please]
-version = 17.33.0
+version = 17.35.2
 location = ~/.please
 
 [build]
@@ -8,7 +8,7 @@ path = /bin:/usr/bin:/usr/local/bin:/opt/homebrew/opt/postgresql@13/bin:/opt/hom
 
 [buildconfig]
 ;; Tracks the core revision.
-core-revision = a43aee1f2e004ecd3bb3e05e4833250d239a8d73
+core-revision = eb76cde25e5a0a1167440f13b36bbab3a73ded77
 
 [sandbox ]
 test = false
@@ -34,7 +34,6 @@ preloadsubincludes = ///core//build_defs:k8s
 preloadsubincludes = ///core//build_defs:utils
 preloadsubincludes = ///core//build_defs/proto:utils
 preloadsubincludes = ///core//build_defs/proto:descriptor
-preloadsubincludes = ///core//build_defs:template
 preloadsubincludes = ///core//build_defs/proto:go
 preloadsubincludes = ///core//build_defs/codegen/protoc_gen_core:build_defs
 preloadsubincludes = ///core//build_defs/codegen/postgres:build_defs
@@ -55,6 +54,7 @@ CgoEnabled = true
 Target = //plugins:proto
 LanguageDef = ///core//build_defs/proto:go
 ProtocTool = //tools:protoc
+ProtocFlags = -Ithird_party/proto
 
 [Plugin "core"]
 Target = //plugins:core
@@ -63,12 +63,16 @@ ProtocGenGrpcGoDep = //tools:protoc-gen-go-grpc-dep
 ProtocGenAipGoDep = //tools:protoc-gen-go-aip-dep
 
 [alias "tidy"]
-desc = Tidy pulls third party deps and then calls `lint`
-cmd = run ///core//tools/tidy
+desc = Tidy go.mod and the third-party Go rules, then lint.
+cmd = run ///core//tools/niwa:tidy
 
 [alias "lint"]
-desc = Tidy generates build targets for dependencies and makes sure that BUILD files are up-to-date
-cmd = run ///core//tools/tidy:lint
+desc = Sync generated code, BUILD deps and formatting, then lint.
+cmd = run ///core//tools/niwa:lint
+
+[alias "codegen"]
+desc = Build the generated code and sync its committed copies.
+cmd = run ///core//tools/niwa:codegen
 
 [alias "bump"]
 desc = Bump the core dep.

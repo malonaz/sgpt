@@ -1,0 +1,25 @@
+# What niwa cannot derive about this repository (see ///core//tools/niwa).
+go:
+  # Generated code is imported from where it is copied, but built where it is generated.
+  remap:
+    github.com/malonaz/sgpt/genproto: github.com/malonaz/sgpt
+  # Imports no go.mod module builds: the protos compiled in third_party/proto.
+  imports:
+    buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate: "//third_party/proto:validate"
+    github.com/malonaz/core/genproto/ai/ai_engine/v1: "//third_party/proto:malonaz__core__genproto__ai__ai_engine__v1"
+    github.com/malonaz/core/genproto/ai/ai_service/v1: "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1"
+    github.com/malonaz/core/genproto/ai/v1: "//third_party/proto:malonaz__core__genproto__ai__v1"
+    github.com/malonaz/core/genproto/audio/v1: "//third_party/proto:malonaz__core__genproto__audio__v1"
+    github.com/malonaz/core/genproto/codegen/aip/v1: "//third_party/proto:malonaz__core__genproto__codegen__aip__v1"
+    github.com/malonaz/core/genproto/codegen/gateway/v1: "//third_party/proto:malonaz__core__genproto__codegen__gateway__v1"
+    github.com/malonaz/core/genproto/codegen/model/v1: "//third_party/proto:malonaz__core__genproto__codegen__model__v1"
+    github.com/malonaz/core/genproto/json/v1: "//third_party/proto:malonaz__core__genproto__json__v1"
+    google.golang.org/genproto/googleapis/api: "//third_party/proto:google__api"
+    google.golang.org/genproto/googleapis/api/annotations: "//third_party/proto:google__api__annotations"
+    google.golang.org/genproto/googleapis/api/expr/v1alpha1: "//third_party/proto:google__api__expr__v1alpha1"
+    google.golang.org/genproto/googleapis/rpc/errdetails: "//third_party/proto:google__rpc__errdetails"
+    google.golang.org/genproto/googleapis/rpc/status: "//third_party/proto:google__rpc__status"
+    google.golang.org/genproto/googleapis/type/date: "//third_party/proto:google__type__date"
+    google.golang.org/genproto/googleapis/type/interval: "//third_party/proto:google__type__interval"
+    google.golang.org/genproto/googleapis/type/postaladdress: "//third_party/proto:google__type__postaladdress"
+    google.golang.org/genproto/googleapis/type/timeofday: "//third_party/proto:google__type__timeofday"

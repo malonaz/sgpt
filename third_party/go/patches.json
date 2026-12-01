@@ -1,5 +1,0 @@
-{
-  "go.einride.tech__spanner-aip": [
-    "///core//third_party/go/patches:spanner-aip.patch"
-  ]
-}

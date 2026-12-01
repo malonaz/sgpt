@@ -191,6 +191,10 @@ go_module(
     module = "charm.land/bubbles/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":charm.land__bubbles__v2__cursor",
+        ":charm.land__bubbles__v2__internal__memoization",
+        ":charm.land__bubbles__v2__internal__runeutil",
+        ":charm.land__bubbles__v2__key",
         ":charm.land__bubbles__v2__viewport",
         ":charm.land__bubbletea__v2",
         ":charm.land__lipgloss__v2",
@@ -198,10 +202,6 @@ go_module(
         ":github.com__charmbracelet__x__ansi",
         ":github.com__mattn__go-runewidth",
         ":github.com__rivo__uniseg",
-        "//third_party/go:charm.land__bubbles__v2__cursor",
-        "//third_party/go:charm.land__bubbles__v2__internal__memoization",
-        "//third_party/go:charm.land__bubbles__v2__internal__runeutil",
-        "//third_party/go:charm.land__bubbles__v2__key",
     ],
 )
 
@@ -212,11 +212,11 @@ go_module(
     module = "charm.land/bubbles/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":charm.land__bubbles__v2__key",
         ":charm.land__bubbletea__v2",
         ":charm.land__lipgloss__v2",
         ":github.com__charmbracelet__x__ansi",
         ":github.com__rivo__uniseg",
-        "//third_party/go:charm.land__bubbles__v2__key",
     ],
 )
 
@@ -312,7 +312,7 @@ go_module(
     install = ["styles"],
     module = "charm.land/glamour/v2",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:charm.land__glamour__v2__ansi"],
+    deps = [":charm.land__glamour__v2__ansi"],
 )
 
 go_mod_download(
@@ -347,8 +347,8 @@ go_module(
     module = "charm.land/lipgloss/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":charm.land__lipgloss__v2",
         ":github.com__charmbracelet__colorprofile",
-        "//third_party/go:charm.land__lipgloss__v2",
     ],
 )
 
@@ -359,8 +359,8 @@ go_module(
     module = "charm.land/lipgloss/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":charm.land__lipgloss__v2",
         ":github.com__charmbracelet__x__ansi",
-        "//third_party/go:charm.land__lipgloss__v2",
     ],
 )
 
@@ -409,6 +409,7 @@ go_module(
     module = "cloud.google.com/go/auth",
     visibility = ["PUBLIC"],
     deps = [
+        ":cloud.google.com__go__auth",
         ":cloud.google.com__go__auth__credentials__internal__externalaccount",
         ":cloud.google.com__go__auth__credentials__internal__externalaccountuser",
         ":cloud.google.com__go__auth__credentials__internal__gdch",
@@ -418,7 +419,6 @@ go_module(
         ":cloud.google.com__go__auth__internal__jwt",
         ":cloud.google.com__go__compute__metadata",
         ":github.com__googleapis__gax-go__v2__internallog",
-        "//third_party/go:cloud.google.com__go__auth",
     ],
 )
 
@@ -429,13 +429,13 @@ go_module(
     module = "cloud.google.com/go/auth",
     visibility = ["PUBLIC"],
     deps = [
+        ":cloud.google.com__go__auth",
         ":cloud.google.com__go__auth__credentials__internal__impersonate",
         ":cloud.google.com__go__auth__credentials__internal__stsexchange",
         ":cloud.google.com__go__auth__internal",
         ":cloud.google.com__go__auth__internal__credsfile",
         ":cloud.google.com__go__auth__internal__transport__cert",
         ":github.com__googleapis__gax-go__v2__internallog",
-        "//third_party/go:cloud.google.com__go__auth",
     ],
 )
 
@@ -446,10 +446,10 @@ go_module(
     module = "cloud.google.com/go/auth",
     visibility = ["PUBLIC"],
     deps = [
+        ":cloud.google.com__go__auth",
         ":cloud.google.com__go__auth__credentials__internal__stsexchange",
         ":cloud.google.com__go__auth__internal",
         ":github.com__googleapis__gax-go__v2__internallog",
-        "//third_party/go:cloud.google.com__go__auth",
     ],
 )
 
@@ -460,11 +460,11 @@ go_module(
     module = "cloud.google.com/go/auth",
     visibility = ["PUBLIC"],
     deps = [
+        ":cloud.google.com__go__auth",
         ":cloud.google.com__go__auth__internal",
         ":cloud.google.com__go__auth__internal__credsfile",
         ":cloud.google.com__go__auth__internal__jwt",
         ":github.com__googleapis__gax-go__v2__internallog",
-        "//third_party/go:cloud.google.com__go__auth",
     ],
 )
 
@@ -475,9 +475,9 @@ go_module(
     module = "cloud.google.com/go/auth",
     visibility = ["PUBLIC"],
     deps = [
+        ":cloud.google.com__go__auth",
         ":cloud.google.com__go__auth__internal",
         ":github.com__googleapis__gax-go__v2__internallog",
-        "//third_party/go:cloud.google.com__go__auth",
     ],
 )
 
@@ -488,9 +488,9 @@ go_module(
     module = "cloud.google.com/go/auth",
     visibility = ["PUBLIC"],
     deps = [
+        ":cloud.google.com__go__auth",
         ":cloud.google.com__go__auth__internal",
         ":github.com__googleapis__gax-go__v2__internallog",
-        "//third_party/go:cloud.google.com__go__auth",
     ],
 )
 
@@ -501,14 +501,14 @@ go_module(
     module = "cloud.google.com/go/auth",
     visibility = ["PUBLIC"],
     deps = [
+        ":cloud.google.com__go__auth",
+        ":cloud.google.com__go__auth__credentials",
         ":cloud.google.com__go__auth__internal",
         ":cloud.google.com__go__auth__internal__transport",
         ":cloud.google.com__go__auth__internal__transport__cert",
         ":github.com__googleapis__gax-go__v2__internallog",
         ":go.opentelemetry.io__contrib__instrumentation__net__http__otelhttp",
         ":golang.org__x__net__http2",
-        "//third_party/go:cloud.google.com__go__auth",
-        "//third_party/go:cloud.google.com__go__auth__credentials",
     ],
 )
 
@@ -546,12 +546,12 @@ go_module(
     module = "cloud.google.com/go/auth",
     visibility = ["PUBLIC"],
     deps = [
+        ":cloud.google.com__go__auth__credentials",
+        ":cloud.google.com__go__auth__internal",
         ":cloud.google.com__go__auth__internal__transport__cert",
         ":cloud.google.com__go__compute__metadata",
         ":github.com__google__s2a-go",
         ":google.golang.org__grpc__credentials",
-        "//third_party/go:cloud.google.com__go__auth__credentials",
-        "//third_party/go:cloud.google.com__go__auth__internal",
     ],
 )
 
@@ -657,11 +657,11 @@ go_module(
     module = "github.com/AlexxIT/go2rtc",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__AlexxIT__go2rtc__pkg__core",
         ":github.com__AlexxIT__go2rtc__pkg__shell",
         ":github.com__pion__rtp",
         ":github.com__sigurn__crc16",
         ":github.com__sigurn__crc8",
-        "//third_party/go:github.com__AlexxIT__go2rtc__pkg__core",
     ],
 )
 
@@ -723,6 +723,9 @@ go_module(
     module = "github.com/Masterminds/sprig/v3",
     visibility = ["PUBLIC"],
     deps = [
+        ":dario.cat__mergo",
+        ":github.com__Masterminds__goutils",
+        ":github.com__Masterminds__semver__v3",
         ":github.com__google__uuid",
         ":github.com__huandu__xstrings",
         ":github.com__mitchellh__copystructure",
@@ -730,9 +733,6 @@ go_module(
         ":github.com__spf13__cast",
         ":golang.org__x__crypto__bcrypt",
         ":golang.org__x__crypto__scrypt",
-        "//third_party/go:dario.cat__mergo",
-        "//third_party/go:github.com__Masterminds__goutils",
-        "//third_party/go:github.com__Masterminds__semver__v3",
     ],
 )
 
@@ -760,9 +760,9 @@ go_module(
     module = "github.com/alecthomas/chroma/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__alecthomas__chroma__v2",
         ":github.com__alecthomas__chroma__v2__formatters__html",
         ":github.com__alecthomas__chroma__v2__formatters__svg",
-        "//third_party/go:github.com__alecthomas__chroma__v2",
     ],
 )
 
@@ -772,7 +772,7 @@ go_module(
     install = ["formatters/html"],
     module = "github.com/alecthomas/chroma/v2",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__alecthomas__chroma__v2"],
+    deps = [":github.com__alecthomas__chroma__v2"],
 )
 
 go_module(
@@ -781,7 +781,7 @@ go_module(
     install = ["formatters/svg"],
     module = "github.com/alecthomas/chroma/v2",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__alecthomas__chroma__v2"],
+    deps = [":github.com__alecthomas__chroma__v2"],
 )
 
 go_module(
@@ -791,8 +791,8 @@ go_module(
     module = "github.com/alecthomas/chroma/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__alecthomas__chroma__v2",
         ":github.com__dlclark__regexp2",
-        "//third_party/go:github.com__alecthomas__chroma__v2",
     ],
 )
 
@@ -803,10 +803,10 @@ go_module(
     module = "github.com/alecthomas/chroma/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__alecthomas__chroma__v2",
+        ":github.com__alecthomas__chroma__v2__formatters",
+        ":github.com__alecthomas__chroma__v2__lexers",
         ":github.com__alecthomas__chroma__v2__styles",
-        "//third_party/go:github.com__alecthomas__chroma__v2",
-        "//third_party/go:github.com__alecthomas__chroma__v2__formatters",
-        "//third_party/go:github.com__alecthomas__chroma__v2__lexers",
     ],
 )
 
@@ -816,7 +816,7 @@ go_module(
     install = ["styles"],
     module = "github.com/alecthomas/chroma/v2",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__alecthomas__chroma__v2"],
+    deps = [":github.com__alecthomas__chroma__v2"],
 )
 
 go_mod_download(
@@ -938,9 +938,9 @@ go_module(
     module = "github.com/anthropics/anthropic-sdk-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__anthropics__anthropic-sdk-go__config",
+        ":github.com__anthropics__anthropic-sdk-go__internal",
         ":github.com__anthropics__anthropic-sdk-go__internal__requestconfig",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__config",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal",
     ],
 )
 
@@ -993,14 +993,14 @@ go_module(
     module = "github.com/anthropics/anthropic-sdk-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__anthropics__anthropic-sdk-go__internal",
+        ":github.com__anthropics__anthropic-sdk-go__internal__apierror",
+        ":github.com__anthropics__anthropic-sdk-go__internal__apiform",
+        ":github.com__anthropics__anthropic-sdk-go__internal__apiquery",
         ":github.com__anthropics__anthropic-sdk-go__internal__telemetry",
         ":github.com__anthropics__anthropic-sdk-go__internal__tracing",
         ":go.opentelemetry.io__otel__attribute",
         ":go.opentelemetry.io__otel__trace",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__apierror",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__apiform",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__apiquery",
     ],
 )
 
@@ -1019,7 +1019,7 @@ go_module(
     install = ["internal/stainlessheader"],
     module = "github.com/anthropics/anthropic-sdk-go",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__requestconfig"],
+    deps = [":github.com__anthropics__anthropic-sdk-go__internal__requestconfig"],
 )
 
 go_module(
@@ -1046,6 +1046,8 @@ go_module(
     module = "github.com/anthropics/anthropic-sdk-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__anthropics__anthropic-sdk-go__internal",
+        ":github.com__anthropics__anthropic-sdk-go__internal__apierror",
         ":github.com__anthropics__anthropic-sdk-go__packages__ssestream",
         ":github.com__tidwall__gjson",
         ":go.opentelemetry.io__otel",
@@ -1053,8 +1055,6 @@ go_module(
         ":go.opentelemetry.io__otel__codes",
         ":go.opentelemetry.io__otel__propagation",
         ":go.opentelemetry.io__otel__trace",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__apierror",
     ],
 )
 
@@ -1065,12 +1065,12 @@ go_module(
     module = "github.com/anthropics/anthropic-sdk-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__anthropics__anthropic-sdk-go__config",
+        ":github.com__anthropics__anthropic-sdk-go__internal__apierror",
+        ":github.com__anthropics__anthropic-sdk-go__internal__auth",
+        ":github.com__anthropics__anthropic-sdk-go__internal__requestconfig",
         ":github.com__tidwall__sjson",
         ":go.opentelemetry.io__otel__trace",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__config",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__apierror",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__auth",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__requestconfig",
     ],
 )
 
@@ -1090,11 +1090,11 @@ go_module(
     module = "github.com/anthropics/anthropic-sdk-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__anthropics__anthropic-sdk-go__internal__apijson",
+        ":github.com__anthropics__anthropic-sdk-go__internal__requestconfig",
+        ":github.com__anthropics__anthropic-sdk-go__option",
         ":github.com__anthropics__anthropic-sdk-go__packages__param",
         ":github.com__anthropics__anthropic-sdk-go__packages__respjson",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__apijson",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__requestconfig",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__option",
     ],
 )
 
@@ -1105,9 +1105,9 @@ go_module(
     module = "github.com/anthropics/anthropic-sdk-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__anthropics__anthropic-sdk-go__internal__encoding__json",
+        ":github.com__anthropics__anthropic-sdk-go__internal__encoding__json__sentinel",
         ":github.com__tidwall__sjson",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__encoding__json",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__encoding__json__sentinel",
     ],
 )
 
@@ -1126,7 +1126,7 @@ go_module(
     install = ["packages/ssestream"],
     module = "github.com/anthropics/anthropic-sdk-go",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__apierror"],
+    deps = [":github.com__anthropics__anthropic-sdk-go__internal__apierror"],
 )
 
 go_module(
@@ -1136,10 +1136,10 @@ go_module(
     module = "github.com/anthropics/anthropic-sdk-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__anthropics__anthropic-sdk-go__internal__apijson",
+        ":github.com__anthropics__anthropic-sdk-go__packages__param",
+        ":github.com__anthropics__anthropic-sdk-go__packages__respjson",
         ":github.com__anthropics__anthropic-sdk-go__shared__constant",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__apijson",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__packages__param",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__packages__respjson",
     ],
 )
 
@@ -1150,8 +1150,8 @@ go_module(
     module = "github.com/anthropics/anthropic-sdk-go",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__encoding__json",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__internal__paramutil",
+        ":github.com__anthropics__anthropic-sdk-go__internal__encoding__json",
+        ":github.com__anthropics__anthropic-sdk-go__internal__paramutil",
     ],
 )
 
@@ -1190,6 +1190,1234 @@ go_module(
 )
 
 go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2",
+    version = "v1.48.1",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__aws",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["aws"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__internal__rand",
+        ":github.com__aws__aws-sdk-go-v2__internal__sdk",
+        ":github.com__aws__aws-sdk-go-v2__internal__sync__singleflight",
+        ":github.com__aws__smithy-go__auth__bearer",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__ptr",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__aws__defaults",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["aws/defaults"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__aws-sdk-go-v2__aws"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__aws__middleware",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["aws/middleware"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__internal__rand",
+        ":github.com__aws__aws-sdk-go-v2__internal__sdk",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__rand",
+        ":github.com__aws__smithy-go__tracing",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__aws__protocol__query",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["aws/protocol/query"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__smithy-go__encoding__httpbinding",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__aws__protocol__restjson",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["aws/protocol/restjson"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__aws__protocol__xml",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["aws/protocol/xml"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__aws__ratelimit",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["aws/ratelimit"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__aws__retry",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["aws/retry"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__middleware",
+        ":github.com__aws__aws-sdk-go-v2__aws__ratelimit",
+        ":github.com__aws__aws-sdk-go-v2__internal__context",
+        ":github.com__aws__aws-sdk-go-v2__internal__rand",
+        ":github.com__aws__aws-sdk-go-v2__internal__sdk",
+        ":github.com__aws__aws-sdk-go-v2__internal__timeconv",
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__metrics",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__tracing",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__aws__signer__internal__v4",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["aws/signer/internal/v4"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__internal__strings",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__aws__signer__v4",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["aws/signer/v4"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__middleware",
+        ":github.com__aws__aws-sdk-go-v2__aws__signer__internal__v4",
+        ":github.com__aws__aws-sdk-go-v2__internal__auth",
+        ":github.com__aws__aws-sdk-go-v2__internal__sdk",
+        ":github.com__aws__smithy-go__encoding__httpbinding",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__tracing",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__aws__transport__http",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["aws/transport/http"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__middleware",
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__tracing",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__auth",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/auth"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__auth",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__auth__smithy",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/auth/smithy"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__signer__v4",
+        ":github.com__aws__aws-sdk-go-v2__internal__context",
+        ":github.com__aws__aws-sdk-go-v2__internal__sdk",
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__auth",
+        ":github.com__aws__smithy-go__auth__bearer",
+        ":github.com__aws__smithy-go__eventstream",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__context",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/context"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go__middleware"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__endpoints",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/endpoints"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__aws-sdk-go-v2__aws"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__endpoints__awsrulesfn",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/endpoints/awsrulesfn"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go__transport__http"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__rand",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/rand"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__sdk",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/sdk"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__sdkio",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/sdkio"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__shareddefaults",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/shareddefaults"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__strings",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/strings"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__sync__singleflight",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/sync/singleflight"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__timeconv",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/timeconv"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__timeouts",
+    download = ":_github.com__aws__aws-sdk-go-v2#download",
+    install = ["internal/timeouts"],
+    module = "github.com/aws/aws-sdk-go-v2",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__config",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/config",
+    version = "v1.33.10",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__config",
+    download = ":_github.com__aws__aws-sdk-go-v2__config#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/config",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__transport__http",
+        ":github.com__aws__aws-sdk-go-v2__config__internal__ini",
+        ":github.com__aws__aws-sdk-go-v2__credentials",
+        ":github.com__aws__aws-sdk-go-v2__credentials__ec2rolecreds",
+        ":github.com__aws__aws-sdk-go-v2__credentials__endpointcreds",
+        ":github.com__aws__aws-sdk-go-v2__credentials__logincreds",
+        ":github.com__aws__aws-sdk-go-v2__credentials__processcreds",
+        ":github.com__aws__aws-sdk-go-v2__credentials__ssocreds",
+        ":github.com__aws__aws-sdk-go-v2__credentials__stscreds",
+        ":github.com__aws__aws-sdk-go-v2__feature__ec2__imds",
+        ":github.com__aws__aws-sdk-go-v2__internal__shareddefaults",
+        ":github.com__aws__aws-sdk-go-v2__service__signin",
+        ":github.com__aws__aws-sdk-go-v2__service__sso",
+        ":github.com__aws__aws-sdk-go-v2__service__ssooidc",
+        ":github.com__aws__aws-sdk-go-v2__service__sts",
+        ":github.com__aws__smithy-go__auth__bearer",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__private__requestcompression",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__config__internal__ini",
+    download = ":_github.com__aws__aws-sdk-go-v2__config#download",
+    install = ["internal/ini"],
+    module = "github.com/aws/aws-sdk-go-v2/config",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__credentials",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/credentials",
+    version = "v1.20.10",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__credentials",
+    download = ":_github.com__aws__aws-sdk-go-v2__credentials#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/credentials",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__aws-sdk-go-v2__aws"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__credentials__ec2rolecreds",
+    download = ":_github.com__aws__aws-sdk-go-v2__credentials#download",
+    install = ["ec2rolecreds"],
+    module = "github.com/aws/aws-sdk-go-v2/credentials",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__feature__ec2__imds",
+        ":github.com__aws__aws-sdk-go-v2__internal__rand",
+        ":github.com__aws__aws-sdk-go-v2__internal__sdk",
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__middleware",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__credentials__endpointcreds",
+    download = ":_github.com__aws__aws-sdk-go-v2__credentials#download",
+    install = ["endpointcreds"],
+    module = "github.com/aws/aws-sdk-go-v2/credentials",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__credentials__endpointcreds__internal__client",
+        ":github.com__aws__smithy-go__middleware",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__credentials__endpointcreds__internal__client",
+    download = ":_github.com__aws__aws-sdk-go-v2__credentials#download",
+    install = ["endpointcreds/internal/client"],
+    module = "github.com/aws/aws-sdk-go-v2/credentials",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__middleware",
+        ":github.com__aws__aws-sdk-go-v2__aws__retry",
+        ":github.com__aws__aws-sdk-go-v2__aws__transport__http",
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__credentials__logincreds",
+    download = ":_github.com__aws__aws-sdk-go-v2__credentials#download",
+    install = ["logincreds"],
+    module = "github.com/aws/aws-sdk-go-v2/credentials",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__internal__sdk",
+        ":github.com__aws__aws-sdk-go-v2__internal__shareddefaults",
+        ":github.com__aws__aws-sdk-go-v2__service__signin",
+        ":github.com__aws__aws-sdk-go-v2__service__signin__types",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__rand",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__credentials__processcreds",
+    download = ":_github.com__aws__aws-sdk-go-v2__credentials#download",
+    install = ["processcreds"],
+    module = "github.com/aws/aws-sdk-go-v2/credentials",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__internal__sdkio",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__credentials__ssocreds",
+    download = ":_github.com__aws__aws-sdk-go-v2__credentials#download",
+    install = ["ssocreds"],
+    module = "github.com/aws/aws-sdk-go-v2/credentials",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__internal__sdk",
+        ":github.com__aws__aws-sdk-go-v2__internal__shareddefaults",
+        ":github.com__aws__aws-sdk-go-v2__service__sso",
+        ":github.com__aws__aws-sdk-go-v2__service__ssooidc",
+        ":github.com__aws__smithy-go__auth__bearer",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__credentials__stscreds",
+    download = ":_github.com__aws__aws-sdk-go-v2__credentials#download",
+    install = ["stscreds"],
+    module = "github.com/aws/aws-sdk-go-v2/credentials",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__retry",
+        ":github.com__aws__aws-sdk-go-v2__internal__sdk",
+        ":github.com__aws__aws-sdk-go-v2__service__sts",
+        ":github.com__aws__aws-sdk-go-v2__service__sts__types",
+    ],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__feature__ec2__imds",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
+    version = "v1.20.4",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__feature__ec2__imds",
+    download = ":_github.com__aws__aws-sdk-go-v2__feature__ec2__imds#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__middleware",
+        ":github.com__aws__aws-sdk-go-v2__aws__retry",
+        ":github.com__aws__aws-sdk-go-v2__aws__transport__http",
+        ":github.com__aws__aws-sdk-go-v2__feature__ec2__imds__internal__config",
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__io",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__feature__ec2__imds__internal__config",
+    download = ":_github.com__aws__aws-sdk-go-v2__feature__ec2__imds#download",
+    install = ["internal/config"],
+    module = "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__feature__rds__auth",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/feature/rds/auth",
+    version = "v1.7.13",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__feature__rds__auth",
+    download = ":_github.com__aws__aws-sdk-go-v2__feature__rds__auth#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/feature/rds/auth",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__signer__v4",
+    ],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__internal__configsources",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/internal/configsources",
+    version = "v1.5.13",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__configsources",
+    download = ":_github.com__aws__aws-sdk-go-v2__internal__configsources#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/internal/configsources",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__aws-sdk-go-v2__aws"],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__internal__endpoints__v2",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
+    version = "v2.8.13",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__endpoints__v2",
+    download = ":_github.com__aws__aws-sdk-go-v2__internal__endpoints__v2#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__smithy-go__logging",
+    ],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__internal__v4a",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/internal/v4a",
+    version = "v1.5.13",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__v4a",
+    download = ":_github.com__aws__aws-sdk-go-v2__internal__v4a#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/internal/v4a",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__middleware",
+        ":github.com__aws__aws-sdk-go-v2__aws__signer__v4",
+        ":github.com__aws__aws-sdk-go-v2__internal__auth",
+        ":github.com__aws__aws-sdk-go-v2__internal__context",
+        ":github.com__aws__aws-sdk-go-v2__internal__sdk",
+        ":github.com__aws__aws-sdk-go-v2__internal__v4a__internal__crypto",
+        ":github.com__aws__aws-sdk-go-v2__internal__v4a__internal__v4",
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__auth",
+        ":github.com__aws__smithy-go__encoding__httpbinding",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__v4a__internal__crypto",
+    download = ":_github.com__aws__aws-sdk-go-v2__internal__v4a#download",
+    install = ["internal/crypto"],
+    module = "github.com/aws/aws-sdk-go-v2/internal/v4a",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__internal__v4a__internal__v4",
+    download = ":_github.com__aws__aws-sdk-go-v2__internal__v4a#download",
+    install = ["internal/v4"],
+    module = "github.com/aws/aws-sdk-go-v2/internal/v4a",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__aws-sdk-go-v2__internal__strings"],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__service__internal__accept-encoding",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
+    version = "v1.13.26",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__internal__accept-encoding",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__internal__accept-encoding#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__service__internal__presigned-url",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
+    version = "v1.14.13",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__internal__presigned-url",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__internal__presigned-url#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws__middleware",
+        ":github.com__aws__aws-sdk-go-v2__aws__signer__v4",
+        ":github.com__aws__smithy-go__middleware",
+    ],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__service__signin",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/service/signin",
+    version = "v1.10.5",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__signin",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__signin#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/service/signin",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__defaults",
+        ":github.com__aws__aws-sdk-go-v2__aws__middleware",
+        ":github.com__aws__aws-sdk-go-v2__aws__protocol__restjson",
+        ":github.com__aws__aws-sdk-go-v2__aws__retry",
+        ":github.com__aws__aws-sdk-go-v2__aws__signer__v4",
+        ":github.com__aws__aws-sdk-go-v2__aws__transport__http",
+        ":github.com__aws__aws-sdk-go-v2__internal__auth",
+        ":github.com__aws__aws-sdk-go-v2__internal__auth__smithy",
+        ":github.com__aws__aws-sdk-go-v2__internal__configsources",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints__awsrulesfn",
+        ":github.com__aws__aws-sdk-go-v2__internal__timeouts",
+        ":github.com__aws__aws-sdk-go-v2__service__signin__internal__endpoints",
+        ":github.com__aws__aws-sdk-go-v2__service__signin__types",
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__auth",
+        ":github.com__aws__smithy-go__document",
+        ":github.com__aws__smithy-go__encoding__httpbinding",
+        ":github.com__aws__smithy-go__encoding__json",
+        ":github.com__aws__smithy-go__endpoints",
+        ":github.com__aws__smithy-go__endpoints__private__bdd",
+        ":github.com__aws__smithy-go__endpoints__private__rulesfn",
+        ":github.com__aws__smithy-go__io",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__metrics",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__ptr",
+        ":github.com__aws__smithy-go__rand",
+        ":github.com__aws__smithy-go__tracing",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__signin__internal__endpoints",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__signin#download",
+    install = ["internal/endpoints"],
+    module = "github.com/aws/aws-sdk-go-v2/service/signin",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints__v2",
+        ":github.com__aws__smithy-go__logging",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__signin__types",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__signin#download",
+    install = ["types"],
+    module = "github.com/aws/aws-sdk-go-v2/service/signin",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__document",
+    ],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__service__sso",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/service/sso",
+    version = "v1.38.5",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__sso",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__sso#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/service/sso",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__defaults",
+        ":github.com__aws__aws-sdk-go-v2__aws__middleware",
+        ":github.com__aws__aws-sdk-go-v2__aws__protocol__restjson",
+        ":github.com__aws__aws-sdk-go-v2__aws__retry",
+        ":github.com__aws__aws-sdk-go-v2__aws__signer__v4",
+        ":github.com__aws__aws-sdk-go-v2__aws__transport__http",
+        ":github.com__aws__aws-sdk-go-v2__internal__auth",
+        ":github.com__aws__aws-sdk-go-v2__internal__auth__smithy",
+        ":github.com__aws__aws-sdk-go-v2__internal__configsources",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints__awsrulesfn",
+        ":github.com__aws__aws-sdk-go-v2__internal__timeouts",
+        ":github.com__aws__aws-sdk-go-v2__service__sso__internal__endpoints",
+        ":github.com__aws__aws-sdk-go-v2__service__sso__types",
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__auth",
+        ":github.com__aws__smithy-go__document",
+        ":github.com__aws__smithy-go__encoding__httpbinding",
+        ":github.com__aws__smithy-go__endpoints",
+        ":github.com__aws__smithy-go__endpoints__private__bdd",
+        ":github.com__aws__smithy-go__endpoints__private__rulesfn",
+        ":github.com__aws__smithy-go__io",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__metrics",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__ptr",
+        ":github.com__aws__smithy-go__tracing",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__sso__internal__endpoints",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__sso#download",
+    install = ["internal/endpoints"],
+    module = "github.com/aws/aws-sdk-go-v2/service/sso",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints__v2",
+        ":github.com__aws__smithy-go__logging",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__sso__types",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__sso#download",
+    install = ["types"],
+    module = "github.com/aws/aws-sdk-go-v2/service/sso",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__document",
+    ],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__service__ssooidc",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+    version = "v1.43.5",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__ssooidc",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__ssooidc#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__defaults",
+        ":github.com__aws__aws-sdk-go-v2__aws__middleware",
+        ":github.com__aws__aws-sdk-go-v2__aws__protocol__restjson",
+        ":github.com__aws__aws-sdk-go-v2__aws__retry",
+        ":github.com__aws__aws-sdk-go-v2__aws__signer__v4",
+        ":github.com__aws__aws-sdk-go-v2__aws__transport__http",
+        ":github.com__aws__aws-sdk-go-v2__internal__auth",
+        ":github.com__aws__aws-sdk-go-v2__internal__auth__smithy",
+        ":github.com__aws__aws-sdk-go-v2__internal__configsources",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints__awsrulesfn",
+        ":github.com__aws__aws-sdk-go-v2__internal__timeouts",
+        ":github.com__aws__aws-sdk-go-v2__service__ssooidc__internal__endpoints",
+        ":github.com__aws__aws-sdk-go-v2__service__ssooidc__types",
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__auth",
+        ":github.com__aws__smithy-go__document",
+        ":github.com__aws__smithy-go__encoding__httpbinding",
+        ":github.com__aws__smithy-go__encoding__json",
+        ":github.com__aws__smithy-go__endpoints",
+        ":github.com__aws__smithy-go__endpoints__private__bdd",
+        ":github.com__aws__smithy-go__endpoints__private__rulesfn",
+        ":github.com__aws__smithy-go__io",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__metrics",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__ptr",
+        ":github.com__aws__smithy-go__tracing",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__ssooidc__internal__endpoints",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__ssooidc#download",
+    install = ["internal/endpoints"],
+    module = "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints__v2",
+        ":github.com__aws__smithy-go__logging",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__ssooidc__types",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__ssooidc#download",
+    install = ["types"],
+    module = "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__document",
+    ],
+)
+
+go_mod_download(
+    name = "github.com__aws__aws-sdk-go-v2__service__sts",
+    _tag = "download",
+    module = "github.com/aws/aws-sdk-go-v2/service/sts",
+    version = "v1.51.5",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__sts",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__sts#download",
+    install = ["."],
+    module = "github.com/aws/aws-sdk-go-v2/service/sts",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__aws__defaults",
+        ":github.com__aws__aws-sdk-go-v2__aws__middleware",
+        ":github.com__aws__aws-sdk-go-v2__aws__protocol__query",
+        ":github.com__aws__aws-sdk-go-v2__aws__protocol__xml",
+        ":github.com__aws__aws-sdk-go-v2__aws__retry",
+        ":github.com__aws__aws-sdk-go-v2__aws__signer__v4",
+        ":github.com__aws__aws-sdk-go-v2__aws__transport__http",
+        ":github.com__aws__aws-sdk-go-v2__internal__auth",
+        ":github.com__aws__aws-sdk-go-v2__internal__auth__smithy",
+        ":github.com__aws__aws-sdk-go-v2__internal__configsources",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints__awsrulesfn",
+        ":github.com__aws__aws-sdk-go-v2__internal__timeouts",
+        ":github.com__aws__aws-sdk-go-v2__internal__v4a",
+        ":github.com__aws__aws-sdk-go-v2__service__internal__accept-encoding",
+        ":github.com__aws__aws-sdk-go-v2__service__internal__presigned-url",
+        ":github.com__aws__aws-sdk-go-v2__service__sts__internal__endpoints",
+        ":github.com__aws__aws-sdk-go-v2__service__sts__types",
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__auth",
+        ":github.com__aws__smithy-go__document",
+        ":github.com__aws__smithy-go__encoding__httpbinding",
+        ":github.com__aws__smithy-go__encoding__xml",
+        ":github.com__aws__smithy-go__endpoints",
+        ":github.com__aws__smithy-go__endpoints__private__bdd",
+        ":github.com__aws__smithy-go__endpoints__private__rulesfn",
+        ":github.com__aws__smithy-go__io",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__metrics",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__ptr",
+        ":github.com__aws__smithy-go__time",
+        ":github.com__aws__smithy-go__tracing",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__sts__internal__endpoints",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__sts#download",
+    install = ["internal/endpoints"],
+    module = "github.com/aws/aws-sdk-go-v2/service/sts",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__aws-sdk-go-v2__aws",
+        ":github.com__aws__aws-sdk-go-v2__internal__endpoints__v2",
+        ":github.com__aws__smithy-go__logging",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__aws-sdk-go-v2__service__sts__types",
+    download = ":_github.com__aws__aws-sdk-go-v2__service__sts#download",
+    install = ["types"],
+    module = "github.com/aws/aws-sdk-go-v2/service/sts",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__document",
+    ],
+)
+
+go_mod_download(
+    name = "github.com__aws__smithy-go",
+    _tag = "download",
+    module = "github.com/aws/smithy-go",
+    version = "v1.28.10",
+    visibility = ["PUBLIC"],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["."],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go__document"],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__auth",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["auth"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go"],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__auth__bearer",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["auth/bearer"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__smithy-go__context",
+        ":github.com__aws__smithy-go__internal__sync__singleflight",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__context",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["context"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__document",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["document"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__encoding",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["encoding"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__encoding__httpbinding",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["encoding/httpbinding"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__encoding__json",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["encoding/json"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go__encoding"],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__encoding__xml",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["encoding/xml"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go__encoding"],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__endpoints",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["endpoints"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go"],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__endpoints__private__bdd",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["endpoints/private/bdd"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__endpoints__private__rulesfn",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["endpoints/private/rulesfn"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go__transport__http"],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__eventstream",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["eventstream"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__document",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__traits",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__internal__sync__singleflight",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["internal/sync/singleflight"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__io",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["io"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__logging",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["logging"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__metrics",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["metrics"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go"],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__middleware",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["middleware"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go__logging"],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__private__requestcompression",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["private/requestcompression"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__transport__http",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__ptr",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["ptr"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__rand",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["rand"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__sync",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["sync"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__time",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["time"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__tracing",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["tracing"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go"],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__traits",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["traits"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [":github.com__aws__smithy-go"],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__transport__http",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["transport/http"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [
+        ":github.com__aws__smithy-go",
+        ":github.com__aws__smithy-go__auth",
+        ":github.com__aws__smithy-go__eventstream",
+        ":github.com__aws__smithy-go__logging",
+        ":github.com__aws__smithy-go__metrics",
+        ":github.com__aws__smithy-go__middleware",
+        ":github.com__aws__smithy-go__sync",
+        ":github.com__aws__smithy-go__time",
+        ":github.com__aws__smithy-go__tracing",
+        ":github.com__aws__smithy-go__transport__http__internal__io",
+    ],
+)
+
+go_module(
+    name = "github.com__aws__smithy-go__transport__http__internal__io",
+    download = ":_github.com__aws__smithy-go#download",
+    install = ["transport/http/internal/io"],
+    module = "github.com/aws/smithy-go",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_mod_download(
     name = "github.com__aymerick__douceur",
     _tag = "download",
     module = "github.com/aymerick/douceur",
@@ -1213,8 +2441,8 @@ go_module(
     module = "github.com/aymerick/douceur",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__aymerick__douceur__css",
         ":github.com__gorilla__css__scanner",
-        "//third_party/go:github.com__aymerick__douceur__css",
     ],
 )
 
@@ -1360,6 +2588,7 @@ go_module(
     module = "github.com/charmbracelet/ultraviolet",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__charmbracelet__colorprofile",
         ":github.com__charmbracelet__x__ansi",
         ":github.com__charmbracelet__x__ansi__kitty",
         ":github.com__charmbracelet__x__ansi__parser",
@@ -1372,7 +2601,6 @@ go_module(
         ":github.com__xo__terminfo",
         ":golang.org__x__sync__errgroup",
         ":golang.org__x__sys__unix",
-        "//third_party/go:github.com__charmbracelet__colorprofile",
     ],
 )
 
@@ -1405,7 +2633,7 @@ go_module(
     install = ["kitty"],
     module = "github.com/charmbracelet/x/ansi",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__charmbracelet__x__ansi"],
+    deps = [":github.com__charmbracelet__x__ansi"],
 )
 
 go_module(
@@ -1701,7 +2929,7 @@ go_module(
     install = ["funcr"],
     module = "github.com/go-logr/logr",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__go-logr__logr"],
+    deps = [":github.com__go-logr__logr"],
 )
 
 go_mod_download(
@@ -1719,8 +2947,8 @@ go_module(
     module = "github.com/go-logr/stdr",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__go-logr__logr",
-        "//third_party/go:github.com__go-logr__logr__funcr",
+        ":github.com__go-logr__logr",
+        ":github.com__go-logr__logr__funcr",
     ],
 )
 
@@ -1765,6 +2993,7 @@ go_module(
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":cel.dev__expr",
         ":github.com__google__cel-go__checker",
         ":github.com__google__cel-go__checker__decls",
         ":github.com__google__cel-go__common",
@@ -1789,7 +3018,6 @@ go_module(
         ":google.golang.org__protobuf__types__descriptorpb",
         ":google.golang.org__protobuf__types__dynamicpb",
         ":google.golang.org__protobuf__types__known__anypb",
-        "//third_party/go:cel.dev__expr",
         "//third_party/proto:google__api__expr__v1alpha1",
     ],
 )
@@ -1848,12 +3076,12 @@ go_module(
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":cel.dev__expr",
+        ":github.com__google__cel-go__common",
         ":github.com__google__cel-go__common__types",
         ":github.com__google__cel-go__common__types__ref",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__types__known__structpb",
-        "//third_party/go:cel.dev__expr",
-        "//third_party/go:github.com__google__cel-go__common",
         "//third_party/proto:google__api__expr__v1alpha1",
     ],
 )
@@ -1864,7 +3092,7 @@ go_module(
     install = ["common/containers"],
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__google__cel-go__common__ast"],
+    deps = [":github.com__google__cel-go__common__ast"],
 )
 
 go_module(
@@ -1874,9 +3102,9 @@ go_module(
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__cel-go__common__ast",
         ":github.com__google__cel-go__common__types",
         ":github.com__google__cel-go__common__types__ref",
-        "//third_party/go:github.com__google__cel-go__common__ast",
     ],
 )
 
@@ -1887,12 +3115,12 @@ go_module(
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__cel-go__checker__decls",
+        ":github.com__google__cel-go__common",
         ":github.com__google__cel-go__common__functions",
         ":github.com__google__cel-go__common__operators",
         ":github.com__google__cel-go__common__types",
         ":github.com__google__cel-go__common__types__ref",
-        "//third_party/go:github.com__google__cel-go__checker__decls",
-        "//third_party/go:github.com__google__cel-go__common",
         "//third_party/proto:google__api__expr__v1alpha1",
     ],
 )
@@ -1904,8 +3132,8 @@ go_module(
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__cel-go__common__decls",
         ":github.com__google__cel-go__common__types",
-        "//third_party/go:github.com__google__cel-go__common__decls",
     ],
 )
 
@@ -1952,14 +3180,14 @@ go_module(
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__cel-go__common",
+        ":github.com__google__cel-go__common__decls",
+        ":github.com__google__cel-go__common__functions",
+        ":github.com__google__cel-go__common__operators",
+        ":github.com__google__cel-go__common__overloads",
         ":github.com__google__cel-go__common__types",
         ":github.com__google__cel-go__common__types__ref",
         ":github.com__google__cel-go__common__types__traits",
-        "//third_party/go:github.com__google__cel-go__common",
-        "//third_party/go:github.com__google__cel-go__common__decls",
-        "//third_party/go:github.com__google__cel-go__common__functions",
-        "//third_party/go:github.com__google__cel-go__common__operators",
-        "//third_party/go:github.com__google__cel-go__common__overloads",
     ],
 )
 
@@ -1970,6 +3198,9 @@ go_module(
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":cel.dev__expr",
+        ":github.com__google__cel-go__checker__decls",
+        ":github.com__google__cel-go__common__overloads",
         ":github.com__google__cel-go__common__types__pb",
         ":github.com__google__cel-go__common__types__ref",
         ":github.com__google__cel-go__common__types__traits",
@@ -1982,9 +3213,6 @@ go_module(
         ":google.golang.org__protobuf__types__known__structpb",
         ":google.golang.org__protobuf__types__known__timestamppb",
         ":google.golang.org__protobuf__types__known__wrapperspb",
-        "//third_party/go:cel.dev__expr",
-        "//third_party/go:github.com__google__cel-go__checker__decls",
-        "//third_party/go:github.com__google__cel-go__common__overloads",
         "//third_party/proto:google__api__expr__v1alpha1",
     ],
 )
@@ -2030,7 +3258,7 @@ go_module(
     install = ["common/types/traits"],
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__google__cel-go__common__types__ref"],
+    deps = [":github.com__google__cel-go__common__types__ref"],
 )
 
 go_module(
@@ -2040,6 +3268,18 @@ go_module(
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__cel-go__cel",
+        ":github.com__google__cel-go__checker",
+        ":github.com__google__cel-go__common",
+        ":github.com__google__cel-go__common__ast",
+        ":github.com__google__cel-go__common__decls",
+        ":github.com__google__cel-go__common__env",
+        ":github.com__google__cel-go__common__operators",
+        ":github.com__google__cel-go__common__overloads",
+        ":github.com__google__cel-go__common__types",
+        ":github.com__google__cel-go__common__types__pb",
+        ":github.com__google__cel-go__common__types__ref",
+        ":github.com__google__cel-go__common__types__traits",
         ":github.com__google__cel-go__interpreter",
         ":github.com__google__cel-go__parser",
         ":golang.org__x__text__language",
@@ -2047,18 +3287,6 @@ go_module(
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__types__known__structpb",
-        "//third_party/go:github.com__google__cel-go__cel",
-        "//third_party/go:github.com__google__cel-go__checker",
-        "//third_party/go:github.com__google__cel-go__common",
-        "//third_party/go:github.com__google__cel-go__common__ast",
-        "//third_party/go:github.com__google__cel-go__common__decls",
-        "//third_party/go:github.com__google__cel-go__common__env",
-        "//third_party/go:github.com__google__cel-go__common__operators",
-        "//third_party/go:github.com__google__cel-go__common__overloads",
-        "//third_party/go:github.com__google__cel-go__common__types",
-        "//third_party/go:github.com__google__cel-go__common__types__pb",
-        "//third_party/go:github.com__google__cel-go__common__types__ref",
-        "//third_party/go:github.com__google__cel-go__common__types__traits",
     ],
 )
 
@@ -2069,15 +3297,15 @@ go_module(
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__google__cel-go__common",
-        "//third_party/go:github.com__google__cel-go__common__ast",
-        "//third_party/go:github.com__google__cel-go__common__containers",
-        "//third_party/go:github.com__google__cel-go__common__functions",
-        "//third_party/go:github.com__google__cel-go__common__operators",
-        "//third_party/go:github.com__google__cel-go__common__overloads",
-        "//third_party/go:github.com__google__cel-go__common__types",
-        "//third_party/go:github.com__google__cel-go__common__types__ref",
-        "//third_party/go:github.com__google__cel-go__common__types__traits",
+        ":github.com__google__cel-go__common",
+        ":github.com__google__cel-go__common__ast",
+        ":github.com__google__cel-go__common__containers",
+        ":github.com__google__cel-go__common__functions",
+        ":github.com__google__cel-go__common__operators",
+        ":github.com__google__cel-go__common__overloads",
+        ":github.com__google__cel-go__common__types",
+        ":github.com__google__cel-go__common__types__ref",
+        ":github.com__google__cel-go__common__types__traits",
     ],
 )
 
@@ -2088,14 +3316,14 @@ go_module(
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__antlr4-go__antlr__v4",
+        ":github.com__google__cel-go__common",
+        ":github.com__google__cel-go__common__ast",
+        ":github.com__google__cel-go__common__operators",
+        ":github.com__google__cel-go__common__runes",
+        ":github.com__google__cel-go__common__types",
+        ":github.com__google__cel-go__common__types__ref",
         ":github.com__google__cel-go__parser__gen",
-        "//third_party/go:github.com__antlr4-go__antlr__v4",
-        "//third_party/go:github.com__google__cel-go__common",
-        "//third_party/go:github.com__google__cel-go__common__ast",
-        "//third_party/go:github.com__google__cel-go__common__operators",
-        "//third_party/go:github.com__google__cel-go__common__runes",
-        "//third_party/go:github.com__google__cel-go__common__types",
-        "//third_party/go:github.com__google__cel-go__common__types__ref",
     ],
 )
 
@@ -2105,7 +3333,7 @@ go_module(
     install = ["parser/gen"],
     module = "github.com/google/cel-go",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__antlr4-go__antlr__v4"],
+    deps = [":github.com__antlr4-go__antlr__v4"],
 )
 
 go_mod_download(
@@ -2207,7 +3435,7 @@ go_module(
     install = ["astgen"],
     module = "github.com/google/go-jsonnet",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__google__go-jsonnet__ast"],
+    deps = [":github.com__google__go-jsonnet__ast"],
 )
 
 go_module(
@@ -2216,7 +3444,7 @@ go_module(
     install = ["internal/errors"],
     module = "github.com/google/go-jsonnet",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__google__go-jsonnet__ast"],
+    deps = [":github.com__google__go-jsonnet__ast"],
 )
 
 go_module(
@@ -2226,8 +3454,8 @@ go_module(
     module = "github.com/google/go-jsonnet",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__google__go-jsonnet__ast",
-        "//third_party/go:github.com__google__go-jsonnet__internal__errors",
+        ":github.com__google__go-jsonnet__ast",
+        ":github.com__google__go-jsonnet__internal__errors",
     ],
 )
 
@@ -2238,9 +3466,9 @@ go_module(
     module = "github.com/google/go-jsonnet",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__google__go-jsonnet__ast",
-        "//third_party/go:github.com__google__go-jsonnet__internal__errors",
-        "//third_party/go:github.com__google__go-jsonnet__internal__parser",
+        ":github.com__google__go-jsonnet__ast",
+        ":github.com__google__go-jsonnet__internal__errors",
+        ":github.com__google__go-jsonnet__internal__parser",
     ],
 )
 
@@ -2251,8 +3479,8 @@ go_module(
     module = "github.com/google/go-jsonnet",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__google__go-jsonnet__ast",
-        "//third_party/go:github.com__google__go-jsonnet__internal__parser",
+        ":github.com__google__go-jsonnet__ast",
+        ":github.com__google__go-jsonnet__internal__parser",
     ],
 )
 
@@ -2321,6 +3549,7 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__s2a-go__internal__authinfo",
         ":github.com__google__s2a-go__internal__proto__common_go_proto",
         ":github.com__google__s2a-go__internal__proto__s2a_go_proto",
         ":github.com__google__s2a-go__internal__record",
@@ -2329,7 +3558,6 @@ go_module(
         ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__credentials",
         ":google.golang.org__grpc__grpclog",
-        "//third_party/go:github.com__google__s2a-go__internal__authinfo",
     ],
 )
 
@@ -2365,9 +3593,9 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__s2a-go__internal__proto__common_go_proto",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__runtime__protoimpl",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__common_go_proto",
     ],
 )
 
@@ -2378,12 +3606,12 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__s2a-go__internal__proto__common_go_proto",
         ":google.golang.org__grpc",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__status",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__runtime__protoimpl",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__common_go_proto",
     ],
 )
 
@@ -2406,9 +3634,9 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__s2a-go__internal__proto__v2__common_go_proto",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__runtime__protoimpl",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__v2__common_go_proto",
     ],
 )
 
@@ -2419,13 +3647,13 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__s2a-go__internal__proto__v2__common_go_proto",
+        ":github.com__google__s2a-go__internal__proto__v2__s2a_context_go_proto",
         ":google.golang.org__grpc",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__status",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__runtime__protoimpl",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__v2__common_go_proto",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__v2__s2a_context_go_proto",
     ],
 )
 
@@ -2436,13 +3664,13 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__s2a-go__internal__handshaker__service",
+        ":github.com__google__s2a-go__internal__proto__common_go_proto",
+        ":github.com__google__s2a-go__internal__proto__s2a_go_proto",
         ":github.com__google__s2a-go__internal__record__internal__halfconn",
         ":github.com__google__s2a-go__internal__tokenmanager",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__grpclog",
-        "//third_party/go:github.com__google__s2a-go__internal__handshaker__service",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__common_go_proto",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__s2a_go_proto",
     ],
 )
 
@@ -2462,10 +3690,10 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__s2a-go__internal__proto__common_go_proto",
+        ":github.com__google__s2a-go__internal__record__internal__aeadcrypter",
         ":golang.org__x__crypto__cryptobyte",
         ":golang.org__x__crypto__hkdf",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__common_go_proto",
-        "//third_party/go:github.com__google__s2a-go__internal__record__internal__aeadcrypter",
     ],
 )
 
@@ -2476,8 +3704,8 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__google__s2a-go__internal__proto__common_go_proto",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__v2__common_go_proto",
+        ":github.com__google__s2a-go__internal__proto__common_go_proto",
+        ":github.com__google__s2a-go__internal__proto__v2__common_go_proto",
     ],
 )
 
@@ -2488,6 +3716,11 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__s2a-go__fallback",
+        ":github.com__google__s2a-go__internal__handshaker__service",
+        ":github.com__google__s2a-go__internal__proto__v2__common_go_proto",
+        ":github.com__google__s2a-go__internal__proto__v2__s2a_go_proto",
+        ":github.com__google__s2a-go__internal__tokenmanager",
         ":github.com__google__s2a-go__internal__v2__tlsconfigstore",
         ":github.com__google__s2a-go__retry",
         ":github.com__google__s2a-go__stream",
@@ -2495,11 +3728,6 @@ go_module(
         ":google.golang.org__grpc__credentials",
         ":google.golang.org__grpc__grpclog",
         ":google.golang.org__protobuf__proto",
-        "//third_party/go:github.com__google__s2a-go__fallback",
-        "//third_party/go:github.com__google__s2a-go__internal__handshaker__service",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__v2__common_go_proto",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__v2__s2a_go_proto",
-        "//third_party/go:github.com__google__s2a-go__internal__tokenmanager",
     ],
 )
 
@@ -2510,10 +3738,10 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__s2a-go__internal__proto__v2__s2a_go_proto",
         ":github.com__google__s2a-go__stream",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__grpclog",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__v2__s2a_go_proto",
     ],
 )
 
@@ -2524,10 +3752,10 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__s2a-go__internal__proto__v2__s2a_go_proto",
         ":github.com__google__s2a-go__stream",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__grpclog",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__v2__s2a_go_proto",
     ],
 )
 
@@ -2538,14 +3766,14 @@ go_module(
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__google__s2a-go__internal__proto__v2__common_go_proto",
+        ":github.com__google__s2a-go__internal__proto__v2__s2a_go_proto",
+        ":github.com__google__s2a-go__internal__tokenmanager",
+        ":github.com__google__s2a-go__internal__v2__certverifier",
+        ":github.com__google__s2a-go__internal__v2__remotesigner",
         ":github.com__google__s2a-go__stream",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__grpclog",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__v2__common_go_proto",
-        "//third_party/go:github.com__google__s2a-go__internal__proto__v2__s2a_go_proto",
-        "//third_party/go:github.com__google__s2a-go__internal__tokenmanager",
-        "//third_party/go:github.com__google__s2a-go__internal__v2__certverifier",
-        "//third_party/go:github.com__google__s2a-go__internal__v2__remotesigner",
     ],
 )
 
@@ -2564,7 +3792,7 @@ go_module(
     install = ["stream"],
     module = "github.com/google/s2a-go",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__google__s2a-go__internal__proto__v2__s2a_go_proto"],
+    deps = [":github.com__google__s2a-go__internal__proto__v2__s2a_go_proto"],
 )
 
 go_mod_download(
@@ -2657,7 +3885,7 @@ go_mod_download(
     name = "github.com__gorilla__websocket",
     _tag = "download",
     module = "github.com/gorilla/websocket",
-    version = "v1.5.3",
+    version = "v1.5.4-0.20250319132907-e064f32e3674",
     visibility = ["PUBLIC"],
 )
 
@@ -2667,7 +3895,7 @@ go_module(
     install = ["."],
     module = "github.com/gorilla/websocket",
     visibility = ["PUBLIC"],
-    deps = [],
+    deps = [":golang.org__x__net__proxy"],
 )
 
 go_mod_download(
@@ -2729,12 +3957,12 @@ go_module(
     module = "github.com/grpc-ecosystem/go-grpc-middleware/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors",
         ":google.golang.org__grpc",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__peer",
         ":google.golang.org__grpc__status",
         ":google.golang.org__protobuf__proto",
-        "//third_party/go:github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors",
     ],
 )
 
@@ -2745,12 +3973,12 @@ go_module(
     module = "github.com/grpc-ecosystem/go-grpc-middleware/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":buf.build__go__protovalidate",
         ":google.golang.org__grpc",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__status",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:buf.build__go__protovalidate",
     ],
 )
 
@@ -2786,8 +4014,8 @@ go_module(
     module = "github.com/grpc-ecosystem/go-grpc-middleware/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors",
         ":google.golang.org__grpc",
-        "//third_party/go:github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors",
     ],
 )
 
@@ -2824,6 +4052,7 @@ go_module(
     module = "github.com/grpc-ecosystem/grpc-gateway/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__grpc-ecosystem__grpc-gateway__v2__internal__httprule",
         ":github.com__grpc-ecosystem__grpc-gateway__v2__utilities",
         ":google.golang.org__genproto__googleapis__api__httpbody",
         ":google.golang.org__grpc",
@@ -2841,7 +4070,6 @@ go_module(
         ":google.golang.org__protobuf__types__known__structpb",
         ":google.golang.org__protobuf__types__known__timestamppb",
         ":google.golang.org__protobuf__types__known__wrapperspb",
-        "//third_party/go:github.com__grpc-ecosystem__grpc-gateway__v2__internal__httprule",
     ],
 )
 
@@ -3022,15 +4250,15 @@ go_module(
     module = "github.com/jackc/pgx/v5",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__jackc__pgpassfile",
+        ":github.com__jackc__pgservicefile",
+        ":github.com__jackc__pgx__v5__internal__iobufpool",
+        ":github.com__jackc__pgx__v5__internal__pgio",
         ":github.com__jackc__pgx__v5__pgconn__ctxwatch",
         ":github.com__jackc__pgx__v5__pgconn__internal__bgreader",
         ":github.com__jackc__pgx__v5__pgproto3",
         ":golang.org__x__crypto__pbkdf2",
         ":golang.org__x__text__secure__precis",
-        "//third_party/go:github.com__jackc__pgpassfile",
-        "//third_party/go:github.com__jackc__pgservicefile",
-        "//third_party/go:github.com__jackc__pgx__v5__internal__iobufpool",
-        "//third_party/go:github.com__jackc__pgx__v5__internal__pgio",
     ],
 )
 
@@ -3049,7 +4277,7 @@ go_module(
     install = ["pgconn/internal/bgreader"],
     module = "github.com/jackc/pgx/v5",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__jackc__pgx__v5__internal__iobufpool"],
+    deps = [":github.com__jackc__pgx__v5__internal__iobufpool"],
 )
 
 go_module(
@@ -3059,8 +4287,8 @@ go_module(
     module = "github.com/jackc/pgx/v5",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__jackc__pgx__v5__internal__iobufpool",
-        "//third_party/go:github.com__jackc__pgx__v5__internal__pgio",
+        ":github.com__jackc__pgx__v5__internal__iobufpool",
+        ":github.com__jackc__pgx__v5__internal__pgio",
     ],
 )
 
@@ -3070,7 +4298,7 @@ go_module(
     install = ["pgtype"],
     module = "github.com/jackc/pgx/v5",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__jackc__pgx__v5__internal__pgio"],
+    deps = [":github.com__jackc__pgx__v5__internal__pgio"],
 )
 
 go_module(
@@ -3080,9 +4308,9 @@ go_module(
     module = "github.com/jackc/pgx/v5",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__jackc__pgx__v5",
+        ":github.com__jackc__pgx__v5__pgconn",
         ":github.com__jackc__puddle__v2",
-        "//third_party/go:github.com__jackc__pgx__v5",
-        "//third_party/go:github.com__jackc__pgx__v5__pgconn",
     ],
 )
 
@@ -3170,7 +4398,7 @@ go_mod_download(
     name = "github.com__malonaz__core",
     _tag = "download",
     module = "github.com/malonaz/core",
-    version = "v0.0.0-20261124173041-a43aee1f2e00",
+    version = "v0.0.0-20261201231901-eb76cde25e5a",
     visibility = ["PUBLIC"],
 )
 
@@ -3181,6 +4409,7 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":buf.build__go__protovalidate",
         ":github.com__malonaz__core__gengo__ai__model",
         ":github.com__malonaz__core__go__aip",
         ":github.com__malonaz__core__go__grpc__status",
@@ -3190,7 +4419,6 @@ go_module(
         ":google.golang.org__grpc__metadata",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__types__known__timestamppb",
-        "//third_party/go:buf.build__go__protovalidate",
         "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
     ],
@@ -3218,10 +4446,10 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__jackc__pgx__v5",
+        ":github.com__malonaz__core__gengo__ai__model",
         ":github.com__malonaz__core__go__aip",
         ":github.com__malonaz__core__go__postgres",
-        "//third_party/go:github.com__jackc__pgx__v5",
-        "//third_party/go:github.com__malonaz__core__gengo__ai__model",
     ],
 )
 
@@ -3351,10 +4579,10 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__genproto__aip__v1",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__runtime__protoimpl",
         ":google.golang.org__protobuf__types__descriptorpb",
-        "//third_party/go:github.com__malonaz__core__genproto__aip__v1",
         "//third_party/proto:validate",
     ],
 )
@@ -3437,6 +4665,10 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__gengo__ai__ai_service__rpc",
+        ":github.com__malonaz__core__gengo__ai__model",
+        ":github.com__malonaz__core__gengo__ai__store",
+        ":github.com__malonaz__core__go__ai",
         ":github.com__malonaz__core__go__ai__ai_service__provider",
         ":github.com__malonaz__core__go__ai__ai_service__provider__anthropic",
         ":github.com__malonaz__core__go__ai__ai_service__provider__cartesia",
@@ -3462,10 +4694,6 @@ go_module(
         ":google.golang.org__protobuf__types__known__durationpb",
         ":google.golang.org__protobuf__types__known__structpb",
         ":google.golang.org__protobuf__types__known__timestamppb",
-        "//third_party/go:github.com__malonaz__core__gengo__ai__ai_service__rpc",
-        "//third_party/go:github.com__malonaz__core__gengo__ai__model",
-        "//third_party/go:github.com__malonaz__core__gengo__ai__store",
-        "//third_party/go:github.com__malonaz__core__go__ai",
         "//third_party/proto:google__type__interval",
         "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
@@ -3480,6 +4708,9 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":buf.build__go__protovalidate",
+        ":github.com__karminski__streaming-json-go",
+        ":github.com__malonaz__core__go__ai",
         ":github.com__malonaz__core__go__aip",
         ":github.com__malonaz__core__go__grpc",
         ":github.com__malonaz__core__go__grpc__status",
@@ -3489,9 +4720,6 @@ go_module(
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__types__known__emptypb",
         ":google.golang.org__protobuf__types__known__structpb",
-        "//third_party/go:buf.build__go__protovalidate",
-        "//third_party/go:github.com__karminski__streaming-json-go",
-        "//third_party/go:github.com__malonaz__core__go__ai",
         "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
         "//third_party/proto:malonaz__core__genproto__json__v1",
@@ -3505,14 +4733,14 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__anthropics__anthropic-sdk-go",
+        ":github.com__anthropics__anthropic-sdk-go__option",
+        ":github.com__anthropics__anthropic-sdk-go__shared__constant",
+        ":github.com__malonaz__core__go__ai",
+        ":github.com__malonaz__core__go__ai__ai_service__provider",
         ":github.com__malonaz__core__go__grpc__status",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__protobuf__types__known__durationpb",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__option",
-        "//third_party/go:github.com__anthropics__anthropic-sdk-go__shared__constant",
-        "//third_party/go:github.com__malonaz__core__go__ai",
-        "//third_party/go:github.com__malonaz__core__go__ai__ai_service__provider",
         "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
     ],
@@ -3525,6 +4753,7 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__go__ai__ai_service__provider",
         ":github.com__malonaz__core__go__audio",
         ":github.com__malonaz__core__go__grpc__status",
         ":github.com__malonaz__core__go__websocket",
@@ -3532,7 +4761,6 @@ go_module(
         ":google.golang.org__grpc__codes",
         ":google.golang.org__protobuf__types__known__durationpb",
         ":google.golang.org__protobuf__types__known__timestamppb",
-        "//third_party/go:github.com__malonaz__core__go__ai__ai_service__provider",
         "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
         "//third_party/proto:malonaz__core__genproto__audio__v1",
@@ -3546,13 +4774,13 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__coder__websocket",
+        ":github.com__malonaz__core__go__ai__ai_service__provider",
         ":github.com__malonaz__core__go__audio",
         ":github.com__malonaz__core__go__grpc__status",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__protobuf__types__known__durationpb",
         ":google.golang.org__protobuf__types__known__timestamppb",
-        "//third_party/go:github.com__coder__websocket",
-        "//third_party/go:github.com__malonaz__core__go__ai__ai_service__provider",
         "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
         "//third_party/proto:malonaz__core__genproto__audio__v1",
@@ -3566,13 +4794,13 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__go__ai__ai_service__provider",
         ":github.com__malonaz__core__go__audio",
         ":github.com__malonaz__core__go__grpc",
         ":github.com__malonaz__core__go__grpc__status",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__protobuf__types__known__durationpb",
         ":google.golang.org__protobuf__types__known__timestamppb",
-        "//third_party/go:github.com__malonaz__core__go__ai__ai_service__provider",
         "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
         "//third_party/proto:malonaz__core__genproto__audio__v1",
@@ -3586,13 +4814,13 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":cloud.google.com__go__auth__credentials",
+        ":github.com__malonaz__core__go__ai",
+        ":github.com__malonaz__core__go__ai__ai_service__provider",
         ":github.com__malonaz__core__go__grpc__status",
         ":google.golang.org__genai",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__protobuf__types__known__durationpb",
-        "//third_party/go:cloud.google.com__go__auth__credentials",
-        "//third_party/go:github.com__malonaz__core__go__ai",
-        "//third_party/go:github.com__malonaz__core__go__ai__ai_service__provider",
         "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
     ],
@@ -3605,11 +4833,11 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__go__ai__ai_service__provider",
         ":github.com__malonaz__core__go__grpc__status",
         ":github.com__malonaz__core__go__pbutil",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__protobuf__proto",
-        "//third_party/go:github.com__malonaz__core__go__ai__ai_service__provider",
         "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
     ],
@@ -3622,6 +4850,8 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__go__ai",
+        ":github.com__malonaz__core__go__ai__ai_service__provider",
         ":github.com__malonaz__core__go__audio",
         ":github.com__malonaz__core__go__grpc__status",
         ":github.com__openai__openai-go__v3",
@@ -3633,10 +4863,9 @@ go_module(
         ":google.golang.org__grpc__codes",
         ":google.golang.org__protobuf__types__known__durationpb",
         ":google.golang.org__protobuf__types__known__structpb",
-        "//third_party/go:github.com__malonaz__core__go__ai",
-        "//third_party/go:github.com__malonaz__core__go__ai__ai_service__provider",
         "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
+        "//third_party/proto:malonaz__core__genproto__audio__v1",
     ],
 )
 
@@ -3647,10 +4876,10 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__go__ai",
+        ":github.com__malonaz__core__go__ai__ai_service__provider",
         ":github.com__malonaz__core__go__grpc__status",
         ":google.golang.org__grpc__codes",
-        "//third_party/go:github.com__malonaz__core__go__ai",
-        "//third_party/go:github.com__malonaz__core__go__ai__ai_service__provider",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
     ],
 )
@@ -3662,12 +4891,12 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__gorilla__websocket",
+        ":github.com__malonaz__core__go__ai__ai_service__provider",
+        ":github.com__malonaz__core__go__ai__ai_service__provider__openai",
         ":github.com__malonaz__core__go__audio",
         ":github.com__malonaz__core__go__grpc__status",
         ":google.golang.org__grpc__codes",
-        "//third_party/go:github.com__gorilla__websocket",
-        "//third_party/go:github.com__malonaz__core__go__ai__ai_service__provider",
-        "//third_party/go:github.com__malonaz__core__go__ai__ai_service__provider__openai",
         "//third_party/proto:malonaz__core__genproto__ai__ai_service__v1",
     ],
 )
@@ -3679,13 +4908,17 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__go__aip",
         ":github.com__malonaz__core__go__grpc__status",
         ":github.com__malonaz__core__go__pbutil",
         ":github.com__malonaz__core__go__pbutil__pbfieldmask",
         ":github.com__malonaz__core__go__pbutil__pbjson",
+        ":github.com__malonaz__core__go__pbutil__pbreflection",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__types__descriptorpb",
+        ":google.golang.org__protobuf__types__dynamicpb",
         ":google.golang.org__protobuf__types__known__structpb",
         "//third_party/proto:malonaz__core__genproto__ai__ai_engine__v1",
         "//third_party/proto:malonaz__core__genproto__ai__v1",
@@ -3700,6 +4933,9 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__huandu__xstrings",
+        ":github.com__malonaz__core__genproto__aip__v1",
+        ":github.com__malonaz__core__genproto__canonicalize__v1",
         ":github.com__malonaz__core__go__aip__transpiler__postgres",
         ":github.com__malonaz__core__go__canonicalize",
         ":github.com__malonaz__core__go__pbutil",
@@ -3718,10 +4954,6 @@ go_module(
         ":google.golang.org__protobuf__types__known__anypb",
         ":google.golang.org__protobuf__types__known__fieldmaskpb",
         ":google.golang.org__protobuf__types__known__timestamppb",
-        "//third_party/go:buf.build__go__protovalidate",
-        "//third_party/go:github.com__huandu__xstrings",
-        "//third_party/go:github.com__malonaz__core__genproto__aip__v1",
-        "//third_party/go:github.com__malonaz__core__genproto__canonicalize__v1",
         "//third_party/proto:google__api__annotations",
         "//third_party/proto:google__api__expr__v1alpha1",
         "//third_party/proto:malonaz__core__genproto__codegen__aip__v1",
@@ -3736,11 +4968,11 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__jackc__pgx__v5__pgtype",
         ":go.einride.tech__aip__filtering",
         ":go.einride.tech__aip__ordering",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
-        "//third_party/go:github.com__jackc__pgx__v5__pgtype",
         "//third_party/proto:google__api__expr__v1alpha1",
         "//third_party/proto:google__type__date",
     ],
@@ -3753,7 +4985,7 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__AlexxIT__go2rtc__pkg__pcm",
+        ":github.com__AlexxIT__go2rtc__pkg__pcm",
         "//third_party/proto:malonaz__core__genproto__audio__v1",
     ],
 )
@@ -3774,8 +5006,8 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__dimuska139__go-email-normalizer__v5",
         ":github.com__nyaruka__phonenumbers",
-        "//third_party/go:github.com__dimuska139__go-email-normalizer__v5",
     ],
 )
 
@@ -3794,7 +5026,7 @@ go_module(
     install = ["go/flags"],
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__jessevdk__go-flags"],
+    deps = [":github.com__jessevdk__go-flags"],
 )
 
 go_module(
@@ -3804,6 +5036,15 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":buf.build__go__protovalidate",
+        ":github.com__grpc-ecosystem__go-grpc-middleware__providers__prometheus",
+        ":github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__recovery",
+        ":github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__selector",
+        ":github.com__grpc-ecosystem__grpc-gateway__v2__runtime",
+        ":github.com__grpc-ecosystem__grpc-gateway__v2__utilities",
+        ":github.com__huandu__xstrings",
+        ":github.com__malonaz__core__genproto__grpc__v1",
+        ":github.com__malonaz__core__go__certs",
         ":github.com__malonaz__core__go__grpc__middleware",
         ":github.com__malonaz__core__go__grpc__status",
         ":github.com__malonaz__core__go__health",
@@ -3831,15 +5072,6 @@ go_module(
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
         ":google.golang.org__protobuf__types__descriptorpb",
-        "//third_party/go:buf.build__go__protovalidate",
-        "//third_party/go:github.com__grpc-ecosystem__go-grpc-middleware__providers__prometheus",
-        "//third_party/go:github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__recovery",
-        "//third_party/go:github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__selector",
-        "//third_party/go:github.com__grpc-ecosystem__grpc-gateway__v2__runtime",
-        "//third_party/go:github.com__grpc-ecosystem__grpc-gateway__v2__utilities",
-        "//third_party/go:github.com__huandu__xstrings",
-        "//third_party/go:github.com__malonaz__core__genproto__grpc__v1",
-        "//third_party/go:github.com__malonaz__core__go__certs",
     ],
 )
 
@@ -3862,6 +5094,14 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":buf.build__go__protovalidate",
+        ":github.com__grpc-ecosystem__go-grpc-middleware__v2",
+        ":github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors",
+        ":github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__logging",
+        ":github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__protovalidate",
+        ":github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__retry",
+        ":github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__selector",
+        ":github.com__malonaz__core__genproto__canonicalize__v1",
         ":github.com__malonaz__core__go__pbutil",
         ":github.com__malonaz__core__go__pbutil__pbcanonicalize",
         ":github.com__malonaz__core__go__pbutil__pbfieldmask",
@@ -3876,14 +5116,6 @@ go_module(
         ":google.golang.org__protobuf__reflect__protorange",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
-        "//third_party/go:buf.build__go__protovalidate",
-        "//third_party/go:github.com__grpc-ecosystem__go-grpc-middleware__v2",
-        "//third_party/go:github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors",
-        "//third_party/go:github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__logging",
-        "//third_party/go:github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__protovalidate",
-        "//third_party/go:github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__retry",
-        "//third_party/go:github.com__grpc-ecosystem__go-grpc-middleware__v2__interceptors__selector",
-        "//third_party/go:github.com__malonaz__core__genproto__canonicalize__v1",
         "//third_party/proto:google__api__annotations",
         "//third_party/proto:google__rpc__errdetails",
     ],
@@ -3912,6 +5144,7 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__go__grpc__status",
         ":github.com__malonaz__core__go__pbutil",
         ":github.com__prometheus__client_golang__prometheus",
         ":github.com__prometheus__client_golang__prometheus__promauto",
@@ -3919,7 +5152,6 @@ go_module(
         ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__health",
         ":google.golang.org__grpc__health__grpc_health_v1",
-        "//third_party/go:github.com__malonaz__core__go__grpc__status",
     ],
 )
 
@@ -3930,8 +5162,8 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__go__health",
         ":github.com__malonaz__core__go__lifecycle",
-        "//third_party/go:github.com__malonaz__core__go__health",
     ],
 )
 
@@ -3942,8 +5174,8 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__google__go-jsonnet",
-        "//third_party/go:github.com__google__go-jsonnet__ast",
+        ":github.com__google__go-jsonnet",
+        ":github.com__google__go-jsonnet__ast",
     ],
 )
 
@@ -3981,6 +5213,8 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":buf.build__go__protovalidate",
+        ":github.com__iancoleman__strcase",
         ":github.com__tidwall__pretty",
         ":golang.org__x__text__cases",
         ":golang.org__x__text__language",
@@ -3992,8 +5226,6 @@ go_module(
         ":google.golang.org__protobuf__types__dynamicpb",
         ":google.golang.org__protobuf__types__known__anypb",
         ":google.golang.org__protobuf__types__known__structpb",
-        "//third_party/go:buf.build__go__protovalidate",
-        "//third_party/go:github.com__iancoleman__strcase",
         "//third_party/proto:google__api__annotations",
     ],
 )
@@ -4005,16 +5237,16 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__genproto__canonicalize__v1",
+        ":github.com__malonaz__core__go__canonicalize",
+        ":github.com__malonaz__core__go__grpc__status",
+        ":github.com__malonaz__core__go__pbutil",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__reflect__protopath",
         ":google.golang.org__protobuf__reflect__protorange",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__types__descriptorpb",
-        "//third_party/go:github.com__malonaz__core__genproto__canonicalize__v1",
-        "//third_party/go:github.com__malonaz__core__go__canonicalize",
-        "//third_party/go:github.com__malonaz__core__go__grpc__status",
-        "//third_party/go:github.com__malonaz__core__go__pbutil",
         "//third_party/proto:google__rpc__errdetails",
         "//third_party/proto:validate",
     ],
@@ -4043,6 +5275,8 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__go__pbutil",
+        ":github.com__malonaz__core__go__pbutil__pbfieldmask",
         ":github.com__malonaz__core__go__pbutil__pbreflection",
         ":google.golang.org__genproto__googleapis__type__decimal",
         ":google.golang.org__genproto__googleapis__type__money",
@@ -4053,8 +5287,6 @@ go_module(
         ":google.golang.org__protobuf__types__known__fieldmaskpb",
         ":google.golang.org__protobuf__types__known__structpb",
         ":google.golang.org__protobuf__types__known__timestamppb",
-        "//third_party/go:github.com__malonaz__core__go__pbutil",
-        "//third_party/go:github.com__malonaz__core__go__pbutil__pbfieldmask",
         "//third_party/proto:google__api__annotations",
         "//third_party/proto:google__rpc__status",
         "//third_party/proto:google__type__date",
@@ -4073,19 +5305,20 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__go__aip",
+        ":github.com__malonaz__core__go__grpc__grpcinproc",
+        ":github.com__malonaz__core__go__pbutil",
         ":google.golang.org__grpc",
         ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__reflection",
         ":google.golang.org__grpc__reflection__grpc_reflection_v1",
+        ":google.golang.org__protobuf__encoding__protowire",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__reflect__protodesc",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
         ":google.golang.org__protobuf__types__descriptorpb",
         ":google.golang.org__protobuf__types__dynamicpb",
-        "//third_party/go:github.com__malonaz__core__go__aip",
-        "//third_party/go:github.com__malonaz__core__go__grpc__grpcinproc",
-        "//third_party/go:github.com__malonaz__core__go__pbutil",
         "//third_party/proto:google__api__annotations",
         "//third_party/proto:malonaz__core__genproto__codegen__aip__v1",
         "//third_party/proto:malonaz__core__genproto__codegen__gateway__v1",
@@ -4099,11 +5332,13 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__jackc__pgerrcode",
-        "//third_party/go:github.com__jackc__pgx__v5",
-        "//third_party/go:github.com__jackc__pgx__v5__pgconn",
-        "//third_party/go:github.com__jackc__pgx__v5__pgtype",
-        "//third_party/go:github.com__jackc__pgx__v5__pgxpool",
+        ":github.com__aws__aws-sdk-go-v2__config",
+        ":github.com__aws__aws-sdk-go-v2__feature__rds__auth",
+        ":github.com__jackc__pgerrcode",
+        ":github.com__jackc__pgx__v5",
+        ":github.com__jackc__pgx__v5__pgconn",
+        ":github.com__jackc__pgx__v5__pgtype",
+        ":github.com__jackc__pgx__v5__pgxpool",
         "//third_party/proto:google__type__date",
     ],
 )
@@ -4115,8 +5350,8 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__malonaz__core__go__postgres",
         ":github.com__malonaz__core__go__postgres__migrator__migrations",
-        "//third_party/go:github.com__malonaz__core__go__postgres",
     ],
 )
 
@@ -4144,7 +5379,7 @@ go_module(
     install = ["go/uuid"],
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__google__uuid"],
+    deps = [":github.com__google__uuid"],
 )
 
 go_module(
@@ -4154,8 +5389,8 @@ go_module(
     module = "github.com/malonaz/core",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__coder__websocket",
-        "//third_party/go:github.com__go-json-experiment__json",
+        ":github.com__coder__websocket",
+        ":github.com__go-json-experiment__json",
     ],
 )
 
@@ -4173,7 +5408,7 @@ go_module(
     install = ["."],
     module = "github.com/mattn/go-runewidth",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__clipperhouse__uax29__v2__graphemes"],
+    deps = [":github.com__clipperhouse__uax29__v2__graphemes"],
 )
 
 go_mod_download(
@@ -4211,9 +5446,9 @@ go_module(
     module = "github.com/microcosm-cc/bluemonday",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__aymerick__douceur__parser",
         ":github.com__microcosm-cc__bluemonday__css",
         ":golang.org__x__net__html",
-        "//third_party/go:github.com__aymerick__douceur__parser",
     ],
 )
 
@@ -4481,13 +5716,13 @@ go_module(
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__openai__openai-go__v3__internal",
+        ":github.com__openai__openai-go__v3__internal__apierror",
+        ":github.com__openai__openai-go__v3__internal__apiform",
+        ":github.com__openai__openai-go__v3__internal__apiquery",
         ":github.com__openai__openai-go__v3__internal__websockettransport",
         ":github.com__openai__openai-go__v3__packages__websocket",
         ":github.com__tidwall__gjson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apierror",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apiform",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apiquery",
     ],
 )
 
@@ -4507,6 +5742,9 @@ go_module(
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__openai__openai-go__v3__internal__apierror",
+        ":github.com__openai__openai-go__v3__internal__apijson",
+        ":github.com__openai__openai-go__v3__internal__requestconfig",
         ":github.com__openai__openai-go__v3__option",
         ":github.com__openai__openai-go__v3__packages__param",
         ":github.com__openai__openai-go__v3__packages__respjson",
@@ -4515,9 +5753,6 @@ go_module(
         ":github.com__openai__openai-go__v3__shared",
         ":github.com__openai__openai-go__v3__shared__constant",
         ":github.com__tidwall__gjson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apierror",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apijson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__requestconfig",
     ],
 )
 
@@ -4528,10 +5763,10 @@ go_module(
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__openai__openai-go__v3__auth",
+        ":github.com__openai__openai-go__v3__internal__requestconfig",
         ":github.com__openai__openai-go__v3__packages__websocket",
         ":github.com__tidwall__sjson",
-        "//third_party/go:github.com__openai__openai-go__v3__auth",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__requestconfig",
     ],
 )
 
@@ -4542,11 +5777,11 @@ go_module(
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__openai__openai-go__v3__internal__apijson",
+        ":github.com__openai__openai-go__v3__internal__requestconfig",
+        ":github.com__openai__openai-go__v3__option",
         ":github.com__openai__openai-go__v3__packages__param",
         ":github.com__openai__openai-go__v3__packages__respjson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apijson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__requestconfig",
-        "//third_party/go:github.com__openai__openai-go__v3__option",
     ],
 )
 
@@ -4557,10 +5792,10 @@ go_module(
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__openai__openai-go__v3__internal__encoding__json",
+        ":github.com__openai__openai-go__v3__internal__encoding__json__sentinel",
         ":github.com__tidwall__gjson",
         ":github.com__tidwall__sjson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__encoding__json",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__encoding__json__sentinel",
     ],
 )
 
@@ -4580,8 +5815,8 @@ go_module(
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__openai__openai-go__v3__internal__encoding__json",
         ":github.com__tidwall__gjson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__encoding__json",
     ],
 )
 
@@ -4592,8 +5827,8 @@ go_module(
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__coder__websocket",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__websockettransport",
+        ":github.com__coder__websocket",
+        ":github.com__openai__openai-go__v3__internal__websockettransport",
     ],
 )
 
@@ -4604,18 +5839,18 @@ go_module(
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__openai__openai-go__v3__internal__apierror",
+        ":github.com__openai__openai-go__v3__internal__apiform",
+        ":github.com__openai__openai-go__v3__internal__apijson",
+        ":github.com__openai__openai-go__v3__internal__requestconfig",
+        ":github.com__openai__openai-go__v3__option",
+        ":github.com__openai__openai-go__v3__packages__param",
+        ":github.com__openai__openai-go__v3__packages__respjson",
+        ":github.com__openai__openai-go__v3__packages__websocket",
         ":github.com__openai__openai-go__v3__responses",
         ":github.com__openai__openai-go__v3__shared",
         ":github.com__openai__openai-go__v3__shared__constant",
         ":github.com__tidwall__gjson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apierror",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apiform",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apijson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__requestconfig",
-        "//third_party/go:github.com__openai__openai-go__v3__option",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__param",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__respjson",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__websocket",
     ],
 )
 
@@ -4626,19 +5861,19 @@ go_module(
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__openai__openai-go__v3__internal__apierror",
+        ":github.com__openai__openai-go__v3__internal__apijson",
+        ":github.com__openai__openai-go__v3__internal__apiquery",
+        ":github.com__openai__openai-go__v3__internal__requestconfig",
+        ":github.com__openai__openai-go__v3__option",
+        ":github.com__openai__openai-go__v3__packages__pagination",
+        ":github.com__openai__openai-go__v3__packages__param",
+        ":github.com__openai__openai-go__v3__packages__respjson",
+        ":github.com__openai__openai-go__v3__packages__ssestream",
+        ":github.com__openai__openai-go__v3__packages__websocket",
         ":github.com__openai__openai-go__v3__shared",
         ":github.com__openai__openai-go__v3__shared__constant",
         ":github.com__tidwall__gjson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apierror",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apijson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apiquery",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__requestconfig",
-        "//third_party/go:github.com__openai__openai-go__v3__option",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__pagination",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__param",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__respjson",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__ssestream",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__websocket",
     ],
 )
 
@@ -4649,10 +5884,10 @@ go_module(
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__openai__openai-go__v3__internal__apijson",
+        ":github.com__openai__openai-go__v3__packages__param",
+        ":github.com__openai__openai-go__v3__packages__respjson",
         ":github.com__openai__openai-go__v3__shared__constant",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apijson",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__param",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__respjson",
     ],
 )
 
@@ -4662,7 +5897,7 @@ go_module(
     install = ["shared/constant"],
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__openai__openai-go__v3__internal__encoding__json"],
+    deps = [":github.com__openai__openai-go__v3__internal__encoding__json"],
 )
 
 go_module(
@@ -4672,16 +5907,16 @@ go_module(
     module = "github.com/openai/openai-go/v3",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apierror",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apijson",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__apiquery",
-        "//third_party/go:github.com__openai__openai-go__v3__internal__requestconfig",
-        "//third_party/go:github.com__openai__openai-go__v3__option",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__pagination",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__param",
-        "//third_party/go:github.com__openai__openai-go__v3__packages__respjson",
-        "//third_party/go:github.com__openai__openai-go__v3__shared",
-        "//third_party/go:github.com__openai__openai-go__v3__shared__constant",
+        ":github.com__openai__openai-go__v3__internal__apierror",
+        ":github.com__openai__openai-go__v3__internal__apijson",
+        ":github.com__openai__openai-go__v3__internal__apiquery",
+        ":github.com__openai__openai-go__v3__internal__requestconfig",
+        ":github.com__openai__openai-go__v3__option",
+        ":github.com__openai__openai-go__v3__packages__pagination",
+        ":github.com__openai__openai-go__v3__packages__param",
+        ":github.com__openai__openai-go__v3__packages__respjson",
+        ":github.com__openai__openai-go__v3__shared",
+        ":github.com__openai__openai-go__v3__shared__constant",
     ],
 )
 
@@ -4700,9 +5935,9 @@ go_module(
     module = "github.com/pb33f/ordered-map/v2",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__bahlo__generic-list-go",
+        ":github.com__buger__jsonparser",
         ":go.yaml.in__yaml__v4",
-        "//third_party/go:github.com__bahlo__generic-list-go",
-        "//third_party/go:github.com__buger__jsonparser",
     ],
 )
 
@@ -4738,8 +5973,8 @@ go_module(
     module = "github.com/pion/rtp",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__pion__randutil",
         ":github.com__pion__rtp__codecs__av1__obu",
-        "//third_party/go:github.com__pion__randutil",
     ],
 )
 
@@ -4766,7 +6001,7 @@ go_module(
     install = ["."],
     module = "github.com/pion/sdp/v3",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__pion__randutil"],
+    deps = [":github.com__pion__randutil"],
 )
 
 go_mod_download(
@@ -4836,8 +6071,8 @@ go_module(
     module = "github.com/prometheus/client_golang",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:github.com__beorn7__perks__quantile",
-        "//third_party/go:github.com__cespare__xxhash__v2",
+        ":github.com__beorn7__perks__quantile",
+        ":github.com__cespare__xxhash__v2",
         ":github.com__prometheus__client_golang__prometheus__internal",
         ":github.com__prometheus__client_model__go",
         ":github.com__prometheus__common__expfmt",
@@ -4871,7 +6106,7 @@ go_module(
     install = ["prometheus/promauto"],
     module = "github.com/prometheus/client_golang",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__prometheus__client_golang__prometheus"],
+    deps = [":github.com__prometheus__client_golang__prometheus"],
 )
 
 go_module(
@@ -4881,11 +6116,11 @@ go_module(
     module = "github.com/prometheus/client_golang",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__prometheus__client_golang__internal__github.com__golang__gddo__httputil",
+        ":github.com__prometheus__client_golang__prometheus",
         ":github.com__prometheus__client_golang__prometheus__promhttp__internal",
         ":github.com__prometheus__client_model__go",
         ":github.com__prometheus__common__expfmt",
-        "//third_party/go:github.com__prometheus__client_golang__internal__github.com__golang__gddo__httputil",
-        "//third_party/go:github.com__prometheus__client_golang__prometheus",
     ],
 )
 
@@ -4934,13 +6169,13 @@ go_module(
     module = "github.com/prometheus/common",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__munnerz__goautoneg",
+        ":github.com__prometheus__client_model__go",
         ":github.com__prometheus__common__model",
         ":google.golang.org__protobuf__encoding__protodelim",
         ":google.golang.org__protobuf__encoding__prototext",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__types__known__timestamppb",
-        "//third_party/go:github.com__munnerz__goautoneg",
-        "//third_party/go:github.com__prometheus__client_model__go",
     ],
 )
 
@@ -4951,9 +6186,9 @@ go_module(
     module = "github.com/prometheus/common",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__prometheus__client_model__go",
         ":go.yaml.in__yaml__v2",
         ":google.golang.org__protobuf__proto",
-        "//third_party/go:github.com__prometheus__client_model__go",
     ],
 )
 
@@ -5067,11 +6302,11 @@ go_module(
     module = "github.com/sercand/kuberesolver/v5",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__fsnotify__fsnotify",
+        ":github.com__prometheus__client_golang__prometheus",
+        ":github.com__prometheus__client_golang__prometheus__promauto",
         ":google.golang.org__grpc__grpclog",
         ":google.golang.org__grpc__resolver",
-        "//third_party/go:github.com__fsnotify__fsnotify",
-        "//third_party/go:github.com__prometheus__client_golang__prometheus",
-        "//third_party/go:github.com__prometheus__client_golang__prometheus__promauto",
     ],
 )
 
@@ -5226,9 +6461,9 @@ go_module(
     module = "github.com/stretchr/testify",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__davecgh__go-spew__spew",
+        ":github.com__pmezard__go-difflib__difflib",
         ":github.com__stretchr__testify__assert__yaml",
-        "//third_party/go:github.com__davecgh__go-spew__spew",
-        "//third_party/go:github.com__pmezard__go-difflib__difflib",
     ],
 )
 
@@ -5247,7 +6482,7 @@ go_module(
     install = ["require"],
     module = "github.com/stretchr/testify",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__stretchr__testify__assert"],
+    deps = [":github.com__stretchr__testify__assert"],
 )
 
 go_mod_download(
@@ -5318,7 +6553,7 @@ go_module(
     install = ["."],
     module = "github.com/tidwall/sjson",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__tidwall__gjson"],
+    deps = [":github.com__tidwall__gjson"],
 )
 
 go_mod_download(
@@ -5380,14 +6615,14 @@ go_module(
     module = "github.com/yuin/goldmark",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__yuin__goldmark",
+        ":github.com__yuin__goldmark__ast",
         ":github.com__yuin__goldmark__extension__ast",
         ":github.com__yuin__goldmark__parser",
         ":github.com__yuin__goldmark__renderer",
         ":github.com__yuin__goldmark__renderer__html",
         ":github.com__yuin__goldmark__text",
         ":github.com__yuin__goldmark__util",
-        "//third_party/go:github.com__yuin__goldmark",
-        "//third_party/go:github.com__yuin__goldmark__ast",
     ],
 )
 
@@ -5397,7 +6632,7 @@ go_module(
     install = ["extension/ast"],
     module = "github.com/yuin/goldmark",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__yuin__goldmark__ast"],
+    deps = [":github.com__yuin__goldmark__ast"],
 )
 
 go_module(
@@ -5407,9 +6642,9 @@ go_module(
     module = "github.com/yuin/goldmark",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__yuin__goldmark__ast",
         ":github.com__yuin__goldmark__text",
         ":github.com__yuin__goldmark__util",
-        "//third_party/go:github.com__yuin__goldmark__ast",
     ],
 )
 
@@ -5420,8 +6655,8 @@ go_module(
     module = "github.com/yuin/goldmark",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__yuin__goldmark__ast",
         ":github.com__yuin__goldmark__util",
-        "//third_party/go:github.com__yuin__goldmark__ast",
     ],
 )
 
@@ -5432,9 +6667,9 @@ go_module(
     module = "github.com/yuin/goldmark",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__yuin__goldmark__ast",
+        ":github.com__yuin__goldmark__renderer",
         ":github.com__yuin__goldmark__util",
-        "//third_party/go:github.com__yuin__goldmark__ast",
-        "//third_party/go:github.com__yuin__goldmark__renderer",
     ],
 )
 
@@ -5471,15 +6706,15 @@ go_module(
     module = "github.com/yuin/goldmark-emoji",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__yuin__goldmark",
         ":github.com__yuin__goldmark-emoji__ast",
         ":github.com__yuin__goldmark-emoji__definition",
-        "//third_party/go:github.com__yuin__goldmark",
-        "//third_party/go:github.com__yuin__goldmark__ast",
-        "//third_party/go:github.com__yuin__goldmark__parser",
-        "//third_party/go:github.com__yuin__goldmark__renderer",
-        "//third_party/go:github.com__yuin__goldmark__renderer__html",
-        "//third_party/go:github.com__yuin__goldmark__text",
-        "//third_party/go:github.com__yuin__goldmark__util",
+        ":github.com__yuin__goldmark__ast",
+        ":github.com__yuin__goldmark__parser",
+        ":github.com__yuin__goldmark__renderer",
+        ":github.com__yuin__goldmark__renderer__html",
+        ":github.com__yuin__goldmark__text",
+        ":github.com__yuin__goldmark__util",
     ],
 )
 
@@ -5491,7 +6726,7 @@ go_module(
     visibility = ["PUBLIC"],
     deps = [
         ":github.com__yuin__goldmark-emoji__definition",
-        "//third_party/go:github.com__yuin__goldmark__ast",
+        ":github.com__yuin__goldmark__ast",
     ],
 )
 
@@ -5546,9 +6781,9 @@ go_module(
     module = "go.einride.tech/aip",
     visibility = ["PUBLIC"],
     deps = [
+        ":go.einride.tech__aip__fieldmask",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__types__known__fieldmaskpb",
-        "//third_party/go:go.einride.tech__aip__fieldmask",
     ],
 )
 
@@ -5618,6 +6853,7 @@ go_module(
     module = "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__felixge__httpsnoop",
         ":go.opentelemetry.io__contrib__instrumentation__net__http__otelhttp__internal__request",
         ":go.opentelemetry.io__contrib__instrumentation__net__http__otelhttp__internal__semconv",
         ":go.opentelemetry.io__otel",
@@ -5626,7 +6862,6 @@ go_module(
         ":go.opentelemetry.io__otel__metric",
         ":go.opentelemetry.io__otel__propagation",
         ":go.opentelemetry.io__otel__trace",
-        "//third_party/go:github.com__felixge__httpsnoop",
     ],
 )
 
@@ -5685,11 +6920,11 @@ go_module(
     module = "go.opentelemetry.io/otel",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__go-logr__logr",
         ":go.opentelemetry.io__otel__internal__global",
         ":go.opentelemetry.io__otel__metric",
         ":go.opentelemetry.io__otel__propagation",
         ":go.opentelemetry.io__otel__trace",
-        "//third_party/go:github.com__go-logr__logr",
     ],
 )
 
@@ -5720,7 +6955,7 @@ go_module(
     install = ["attribute/internal/xxhash"],
     module = "go.opentelemetry.io/otel",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:github.com__cespare__xxhash__v2"],
+    deps = [":github.com__cespare__xxhash__v2"],
 )
 
 go_module(
@@ -5766,17 +7001,17 @@ go_module(
     module = "go.opentelemetry.io/otel",
     visibility = ["PUBLIC"],
     deps = [
+        ":github.com__go-logr__logr",
+        ":github.com__go-logr__stdr",
+        ":go.opentelemetry.io__auto__sdk",
+        ":go.opentelemetry.io__otel__attribute",
+        ":go.opentelemetry.io__otel__codes",
+        ":go.opentelemetry.io__otel__internal__errorhandler",
         ":go.opentelemetry.io__otel__metric",
         ":go.opentelemetry.io__otel__metric__embedded",
         ":go.opentelemetry.io__otel__propagation",
         ":go.opentelemetry.io__otel__trace",
         ":go.opentelemetry.io__otel__trace__embedded",
-        "//third_party/go:github.com__go-logr__logr",
-        "//third_party/go:github.com__go-logr__stdr",
-        "//third_party/go:go.opentelemetry.io__auto__sdk",
-        "//third_party/go:go.opentelemetry.io__otel__attribute",
-        "//third_party/go:go.opentelemetry.io__otel__codes",
-        "//third_party/go:go.opentelemetry.io__otel__internal__errorhandler",
     ],
 )
 
@@ -5787,9 +7022,9 @@ go_module(
     module = "go.opentelemetry.io/otel",
     visibility = ["PUBLIC"],
     deps = [
+        ":go.opentelemetry.io__otel__baggage",
+        ":go.opentelemetry.io__otel__internal__errorhandler",
         ":go.opentelemetry.io__otel__trace",
-        "//third_party/go:go.opentelemetry.io__otel__baggage",
-        "//third_party/go:go.opentelemetry.io__otel__internal__errorhandler",
     ],
 )
 
@@ -5799,7 +7034,7 @@ go_module(
     install = ["semconv/v1.20.0"],
     module = "go.opentelemetry.io/otel",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:go.opentelemetry.io__otel__attribute"],
+    deps = [":go.opentelemetry.io__otel__attribute"],
 )
 
 go_module(
@@ -5808,7 +7043,7 @@ go_module(
     install = ["semconv/v1.26.0"],
     module = "go.opentelemetry.io/otel",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:go.opentelemetry.io__otel__attribute"],
+    deps = [":go.opentelemetry.io__otel__attribute"],
 )
 
 go_module(
@@ -5817,7 +7052,7 @@ go_module(
     install = ["semconv/v1.37.0"],
     module = "go.opentelemetry.io/otel",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:go.opentelemetry.io__otel__attribute"],
+    deps = [":go.opentelemetry.io__otel__attribute"],
 )
 
 go_module(
@@ -5826,7 +7061,7 @@ go_module(
     install = ["semconv/v1.43.0"],
     module = "go.opentelemetry.io/otel",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:go.opentelemetry.io__otel__attribute"],
+    deps = [":go.opentelemetry.io__otel__attribute"],
 )
 
 go_mod_download(
@@ -5844,8 +7079,8 @@ go_module(
     module = "go.opentelemetry.io/otel/metric",
     visibility = ["PUBLIC"],
     deps = [
+        ":go.opentelemetry.io__otel__attribute",
         ":go.opentelemetry.io__otel__metric__embedded",
-        "//third_party/go:go.opentelemetry.io__otel__attribute",
     ],
 )
 
@@ -5865,8 +7100,8 @@ go_module(
     module = "go.opentelemetry.io/otel/metric",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:go.opentelemetry.io__otel__metric",
-        "//third_party/go:go.opentelemetry.io__otel__metric__embedded",
+        ":go.opentelemetry.io__otel__metric",
+        ":go.opentelemetry.io__otel__metric__embedded",
     ],
 )
 
@@ -5885,11 +7120,11 @@ go_module(
     module = "go.opentelemetry.io/otel/trace",
     visibility = ["PUBLIC"],
     deps = [
+        ":go.opentelemetry.io__otel__attribute",
+        ":go.opentelemetry.io__otel__codes",
+        ":go.opentelemetry.io__otel__semconv__v1.43.0",
         ":go.opentelemetry.io__otel__trace__embedded",
         ":go.opentelemetry.io__otel__trace__internal__telemetry",
-        "//third_party/go:go.opentelemetry.io__otel__attribute",
-        "//third_party/go:go.opentelemetry.io__otel__codes",
-        "//third_party/go:go.opentelemetry.io__otel__semconv__v1.43.0",
     ],
 )
 
@@ -5918,10 +7153,10 @@ go_module(
     module = "go.opentelemetry.io/otel/trace",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:go.opentelemetry.io__otel__attribute",
-        "//third_party/go:go.opentelemetry.io__otel__codes",
-        "//third_party/go:go.opentelemetry.io__otel__trace",
-        "//third_party/go:go.opentelemetry.io__otel__trace__embedded",
+        ":go.opentelemetry.io__otel__attribute",
+        ":go.opentelemetry.io__otel__codes",
+        ":go.opentelemetry.io__otel__trace",
+        ":go.opentelemetry.io__otel__trace__embedded",
     ],
 )
 
@@ -6018,7 +7253,7 @@ go_module(
     module = "golang.org/x/crypto",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:golang.org__x__crypto__chacha20",
+        ":golang.org__x__crypto__chacha20",
         ":golang.org__x__crypto__internal__alias",
         ":golang.org__x__crypto__internal__poly1305",
     ] + select({
@@ -6090,7 +7325,7 @@ go_module(
     install = ["scrypt"],
     module = "golang.org/x/crypto",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:golang.org__x__crypto__pbkdf2"],
+    deps = [":golang.org__x__crypto__pbkdf2"],
 )
 
 go_module(
@@ -6171,10 +7406,10 @@ go_module(
     visibility = ["PUBLIC"],
     deps = [
         ":golang.org__x__net__http2__hpack",
+        ":golang.org__x__net__http__httpguts",
         ":golang.org__x__net__idna",
         ":golang.org__x__net__internal__httpcommon",
         ":golang.org__x__net__internal__httpsfv",
-        "//third_party/go:golang.org__x__net__http__httpguts",
     ],
 )
 
@@ -6207,8 +7442,8 @@ go_module(
     module = "golang.org/x/net",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:golang.org__x__net__http2__hpack",
-        "//third_party/go:golang.org__x__net__http__httpguts",
+        ":golang.org__x__net__http2__hpack",
+        ":golang.org__x__net__http__httpguts",
     ],
 )
 
@@ -6216,6 +7451,15 @@ go_module(
     name = "golang.org__x__net__internal__httpsfv",
     download = ":_golang.org__x__net#download",
     install = ["internal/httpsfv"],
+    module = "golang.org/x/net",
+    visibility = ["PUBLIC"],
+    deps = [],
+)
+
+go_module(
+    name = "golang.org__x__net__internal__socks",
+    download = ":_golang.org__x__net#download",
+    install = ["internal/socks"],
     module = "golang.org/x/net",
     visibility = ["PUBLIC"],
     deps = [],
@@ -6231,12 +7475,21 @@ go_module(
 )
 
 go_module(
+    name = "golang.org__x__net__proxy",
+    download = ":_golang.org__x__net#download",
+    install = ["proxy"],
+    module = "golang.org/x/net",
+    visibility = ["PUBLIC"],
+    deps = [":golang.org__x__net__internal__socks"],
+)
+
+go_module(
     name = "golang.org__x__net__trace",
     download = ":_golang.org__x__net#download",
     install = ["trace"],
     module = "golang.org/x/net",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:golang.org__x__net__internal__timeseries"],
+    deps = [":golang.org__x__net__internal__timeseries"],
 )
 
 go_mod_download(
@@ -6370,7 +7623,7 @@ go_module(
     install = ["internal/language/compact"],
     module = "golang.org/x/text",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:golang.org__x__text__internal__language"],
+    deps = [":golang.org__x__text__internal__language"],
 )
 
 go_module(
@@ -6380,9 +7633,9 @@ go_module(
     module = "golang.org/x/text",
     visibility = ["PUBLIC"],
     deps = [
+        ":golang.org__x__text__internal__language__compact",
         ":golang.org__x__text__internal__stringset",
         ":golang.org__x__text__language",
-        "//third_party/go:golang.org__x__text__internal__language__compact",
     ],
 )
 
@@ -6411,8 +7664,8 @@ go_module(
     module = "golang.org/x/text",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:golang.org__x__text__internal__language",
-        "//third_party/go:golang.org__x__text__internal__language__compact",
+        ":golang.org__x__text__internal__language",
+        ":golang.org__x__text__internal__language__compact",
     ],
 )
 
@@ -6423,8 +7676,8 @@ go_module(
     module = "golang.org/x/text",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:golang.org__x__text__internal__format",
-        "//third_party/go:golang.org__x__text__language",
+        ":golang.org__x__text__internal__format",
+        ":golang.org__x__text__language",
     ],
 )
 
@@ -6435,11 +7688,11 @@ go_module(
     module = "golang.org/x/text",
     visibility = ["PUBLIC"],
     deps = [
+        ":golang.org__x__text__feature__plural",
+        ":golang.org__x__text__internal__format",
+        ":golang.org__x__text__internal__number",
+        ":golang.org__x__text__language",
         ":golang.org__x__text__message__catalog",
-        "//third_party/go:golang.org__x__text__feature__plural",
-        "//third_party/go:golang.org__x__text__internal__format",
-        "//third_party/go:golang.org__x__text__internal__number",
-        "//third_party/go:golang.org__x__text__language",
     ],
 )
 
@@ -6450,9 +7703,9 @@ go_module(
     module = "golang.org/x/text",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:golang.org__x__text__internal",
-        "//third_party/go:golang.org__x__text__internal__catmsg",
-        "//third_party/go:golang.org__x__text__language",
+        ":golang.org__x__text__internal",
+        ":golang.org__x__text__internal__catmsg",
+        ":golang.org__x__text__language",
     ],
 )
 
@@ -6484,13 +7737,13 @@ go_module(
     module = "golang.org/x/text",
     visibility = ["PUBLIC"],
     deps = [
+        ":golang.org__x__text__cases",
+        ":golang.org__x__text__language",
+        ":golang.org__x__text__runes",
+        ":golang.org__x__text__secure__bidirule",
         ":golang.org__x__text__transform",
         ":golang.org__x__text__unicode__norm",
         ":golang.org__x__text__width",
-        "//third_party/go:golang.org__x__text__cases",
-        "//third_party/go:golang.org__x__text__language",
-        "//third_party/go:golang.org__x__text__runes",
-        "//third_party/go:golang.org__x__text__secure__bidirule",
     ],
 )
 
@@ -6518,7 +7771,7 @@ go_module(
     install = ["unicode/norm"],
     module = "golang.org/x/text",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:golang.org__x__text__transform"],
+    deps = [":golang.org__x__text__transform"],
 )
 
 go_module(
@@ -6527,7 +7780,7 @@ go_module(
     install = ["width"],
     module = "golang.org/x/text",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:golang.org__x__text__transform"],
+    deps = [":golang.org__x__text__transform"],
 )
 
 go_mod_download(
@@ -6545,14 +7798,14 @@ go_module(
     module = "google.golang.org/genai",
     visibility = ["PUBLIC"],
     deps = [
+        ":cloud.google.com__go__auth",
+        ":cloud.google.com__go__auth__credentials",
+        ":cloud.google.com__go__auth__httptransport",
+        ":cloud.google.com__go__civil",
+        ":github.com__google__go-cmp__cmp",
+        ":github.com__gorilla__websocket",
         ":google.golang.org__genai__interactions",
         ":google.golang.org__genai__interactions__models__components",
-        "//third_party/go:cloud.google.com__go__auth",
-        "//third_party/go:cloud.google.com__go__auth__credentials",
-        "//third_party/go:cloud.google.com__go__auth__httptransport",
-        "//third_party/go:cloud.google.com__go__civil",
-        "//third_party/go:github.com__google__go-cmp__cmp",
-        "//third_party/go:github.com__gorilla__websocket",
     ],
 )
 
@@ -6610,8 +7863,8 @@ go_module(
     module = "google.golang.org/genai",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__genai__interactions__internal__config",
         ":google.golang.org__genai__interactions__models__components",
-        "//third_party/go:google.golang.org__genai__interactions__internal__config",
     ],
 )
 
@@ -6636,8 +7889,8 @@ go_module(
     module = "google.golang.org/genai",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__genai__interactions__internal__utils",
         ":google.golang.org__genai__interactions__models__interactions",
-        "//third_party/go:google.golang.org__genai__interactions__internal__utils",
     ],
 )
 
@@ -6660,7 +7913,7 @@ go_module(
     install = ["interactions/models/components"],
     module = "google.golang.org/genai",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__genai__interactions__internal__utils"],
+    deps = [":google.golang.org__genai__interactions__internal__utils"],
 )
 
 go_module(
@@ -6669,7 +7922,7 @@ go_module(
     install = ["interactions/models/credentials"],
     module = "google.golang.org/genai",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__genai__interactions__internal__utils"],
+    deps = [":google.golang.org__genai__interactions__internal__utils"],
 )
 
 go_module(
@@ -6679,8 +7932,8 @@ go_module(
     module = "google.golang.org/genai",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__genai__interactions__internal__utils",
         ":google.golang.org__genai__interactions__models__interactions",
-        "//third_party/go:google.golang.org__genai__interactions__internal__utils",
     ],
 )
 
@@ -6690,7 +7943,7 @@ go_module(
     install = ["interactions/models/interactions"],
     module = "google.golang.org/genai",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__genai__interactions__internal__utils"],
+    deps = [":google.golang.org__genai__interactions__internal__utils"],
 )
 
 go_module(
@@ -6700,17 +7953,17 @@ go_module(
     module = "google.golang.org/genai",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__genai__interactions__internal__utils",
+        ":google.golang.org__genai__interactions__models__agents",
+        ":google.golang.org__genai__interactions__models__components",
+        ":google.golang.org__genai__interactions__models__credentials",
+        ":google.golang.org__genai__interactions__models__environments",
+        ":google.golang.org__genai__interactions__models__interactions",
         ":google.golang.org__genai__interactions__models__triggers",
         ":google.golang.org__genai__interactions__models__voices",
         ":google.golang.org__genai__interactions__models__webhooks",
         ":google.golang.org__genai__interactions__retry",
         ":google.golang.org__genai__interactions__types__stream",
-        "//third_party/go:google.golang.org__genai__interactions__internal__utils",
-        "//third_party/go:google.golang.org__genai__interactions__models__agents",
-        "//third_party/go:google.golang.org__genai__interactions__models__components",
-        "//third_party/go:google.golang.org__genai__interactions__models__credentials",
-        "//third_party/go:google.golang.org__genai__interactions__models__environments",
-        "//third_party/go:google.golang.org__genai__interactions__models__interactions",
     ],
 )
 
@@ -6721,8 +7974,8 @@ go_module(
     module = "google.golang.org/genai",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__genai__interactions__internal__utils",
-        "//third_party/go:google.golang.org__genai__interactions__models__interactions",
+        ":google.golang.org__genai__interactions__internal__utils",
+        ":google.golang.org__genai__interactions__models__interactions",
     ],
 )
 
@@ -6733,8 +7986,8 @@ go_module(
     module = "google.golang.org/genai",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__genai__interactions__internal__utils",
-        "//third_party/go:google.golang.org__genai__interactions__models__interactions",
+        ":google.golang.org__genai__interactions__internal__utils",
+        ":google.golang.org__genai__interactions__models__interactions",
     ],
 )
 
@@ -6744,7 +7997,7 @@ go_module(
     install = ["interactions/models/webhooks"],
     module = "google.golang.org/genai",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__genai__interactions__internal__utils"],
+    deps = [":google.golang.org__genai__interactions__internal__utils"],
 )
 
 go_module(
@@ -6807,8 +8060,8 @@ go_module(
     module = "google.golang.org/genproto",
     visibility = ["PUBLIC"],
     deps = [
+        ":cloud.google.com__go__longrunning__autogen__longrunningpb",
         ":google.golang.org__grpc",
-        "//third_party/go:cloud.google.com__go__longrunning__autogen__longrunningpb",
     ],
 )
 
@@ -7000,6 +8253,7 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":golang.org__x__net__trace",
         ":google.golang.org__grpc__backoff",
         ":google.golang.org__grpc__balancer",
         ":google.golang.org__grpc__balancer__base",
@@ -7044,7 +8298,6 @@ go_module(
         ":google.golang.org__grpc__stats",
         ":google.golang.org__grpc__status",
         ":google.golang.org__grpc__tap",
-        "//third_party/go:golang.org__x__net__trace",
     ],
 )
 
@@ -7093,10 +8346,10 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__balancer",
         ":google.golang.org__grpc__connectivity",
         ":google.golang.org__grpc__grpclog",
         ":google.golang.org__grpc__resolver",
-        "//third_party/go:google.golang.org__grpc__balancer",
     ],
 )
 
@@ -7107,10 +8360,10 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__balancer",
+        ":google.golang.org__grpc__balancer__base",
         ":google.golang.org__grpc__connectivity",
         ":google.golang.org__grpc__resolver",
-        "//third_party/go:google.golang.org__grpc__balancer",
-        "//third_party/go:google.golang.org__grpc__balancer__base",
     ],
 )
 
@@ -7130,6 +8383,7 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__balancer",
         ":google.golang.org__grpc__balancer__pickfirst__internal",
         ":google.golang.org__grpc__connectivity",
         ":google.golang.org__grpc__experimental__balancer__weight",
@@ -7139,7 +8393,6 @@ go_module(
         ":google.golang.org__grpc__internal__pretty",
         ":google.golang.org__grpc__resolver",
         ":google.golang.org__grpc__serviceconfig",
-        "//third_party/go:google.golang.org__grpc__balancer",
     ],
 )
 
@@ -7159,11 +8412,11 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__balancer",
+        ":google.golang.org__grpc__balancer__endpointsharding",
+        ":google.golang.org__grpc__balancer__pickfirst",
         ":google.golang.org__grpc__grpclog",
         ":google.golang.org__grpc__internal__grpclog",
-        "//third_party/go:google.golang.org__grpc__balancer",
-        "//third_party/go:google.golang.org__grpc__balancer__endpointsharding",
-        "//third_party/go:google.golang.org__grpc__balancer__pickfirst",
     ],
 )
 
@@ -7215,11 +8468,11 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__attributes",
         ":google.golang.org__grpc__grpclog",
         ":google.golang.org__grpc__internal__credentials",
         ":google.golang.org__grpc__internal__envconfig",
         ":google.golang.org__protobuf__proto",
-        "//third_party/go:google.golang.org__grpc__attributes",
     ],
 )
 
@@ -7229,7 +8482,7 @@ go_module(
     install = ["credentials/insecure"],
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__grpc__credentials"],
+    deps = [":google.golang.org__grpc__credentials"],
 )
 
 go_module(
@@ -7251,7 +8504,7 @@ go_module(
     install = ["encoding/gzip"],
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__grpc__encoding"],
+    deps = [":google.golang.org__grpc__encoding"],
 )
 
 go_module(
@@ -7270,10 +8523,10 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__encoding",
         ":google.golang.org__grpc__mem",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__protoadapt",
-        "//third_party/go:google.golang.org__grpc__encoding",
     ],
 )
 
@@ -7324,15 +8577,15 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc",
+        ":google.golang.org__grpc__balancer",
+        ":google.golang.org__grpc__codes",
+        ":google.golang.org__grpc__connectivity",
+        ":google.golang.org__grpc__grpclog",
         ":google.golang.org__grpc__health__grpc_health_v1",
         ":google.golang.org__grpc__internal",
         ":google.golang.org__grpc__internal__backoff",
         ":google.golang.org__grpc__status",
-        "//third_party/go:google.golang.org__grpc",
-        "//third_party/go:google.golang.org__grpc__balancer",
-        "//third_party/go:google.golang.org__grpc__codes",
-        "//third_party/go:google.golang.org__grpc__connectivity",
-        "//third_party/go:google.golang.org__grpc__grpclog",
     ],
 )
 
@@ -7343,11 +8596,11 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc",
+        ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__status",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__runtime__protoimpl",
-        "//third_party/go:google.golang.org__grpc",
-        "//third_party/go:google.golang.org__grpc__codes",
     ],
 )
 
@@ -7358,9 +8611,9 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":golang.org__x__sys__unix",
+        ":google.golang.org__grpc__connectivity",
         ":google.golang.org__grpc__serviceconfig",
-        "//third_party/go:golang.org__x__sys__unix",
-        "//third_party/go:google.golang.org__grpc__connectivity",
     ],
 )
 
@@ -7370,7 +8623,7 @@ go_module(
     install = ["internal/backoff"],
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__grpc__backoff"],
+    deps = [":google.golang.org__grpc__backoff"],
 )
 
 go_module(
@@ -7380,11 +8633,11 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__balancer",
+        ":google.golang.org__grpc__balancer__base",
+        ":google.golang.org__grpc__connectivity",
         ":google.golang.org__grpc__resolver",
         ":google.golang.org__grpc__serviceconfig",
-        "//third_party/go:google.golang.org__grpc__balancer",
-        "//third_party/go:google.golang.org__grpc__balancer__base",
-        "//third_party/go:google.golang.org__grpc__connectivity",
     ],
 )
 
@@ -7404,14 +8657,14 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__binarylog__grpc_binarylog_v1",
+        ":google.golang.org__grpc__grpclog",
         ":google.golang.org__grpc__internal__grpcutil",
         ":google.golang.org__grpc__metadata",
         ":google.golang.org__grpc__status",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__types__known__durationpb",
         ":google.golang.org__protobuf__types__known__timestamppb",
-        "//third_party/go:google.golang.org__grpc__binarylog__grpc_binarylog_v1",
-        "//third_party/go:google.golang.org__grpc__grpclog",
     ],
 )
 
@@ -7431,15 +8684,15 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__grpc__connectivity",
-        "//third_party/go:google.golang.org__grpc__credentials",
-        "//third_party/go:google.golang.org__grpc__grpclog",
-        "//third_party/go:google.golang.org__grpc__internal",
+        ":google.golang.org__grpc__connectivity",
+        ":google.golang.org__grpc__credentials",
+        ":google.golang.org__grpc__grpclog",
+        ":google.golang.org__grpc__internal",
     ] + select({
         ":__config_darwin_amd64": [],
         ":__config_darwin_arm64": [],
-        ":__config_linux_amd64": ["//third_party/go:golang.org__x__sys__unix"],
-        ":__config_linux_arm64": ["//third_party/go:golang.org__x__sys__unix"],
+        ":__config_linux_amd64": [":golang.org__x__sys__unix"],
+        ":__config_linux_arm64": [":golang.org__x__sys__unix"],
         "default": [],
     }),
 )
@@ -7450,7 +8703,7 @@ go_module(
     install = ["internal/credentials"],
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__grpc__grpclog"],
+    deps = [":google.golang.org__grpc__grpclog"],
 )
 
 go_module(
@@ -7468,7 +8721,7 @@ go_module(
     install = ["internal/grpclog"],
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__grpc__grpclog"],
+    deps = [":google.golang.org__grpc__grpclog"],
 )
 
 go_module(
@@ -7478,8 +8731,8 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__grpc__grpclog",
-        "//third_party/go:google.golang.org__grpc__internal__buffer",
+        ":google.golang.org__grpc__grpclog",
+        ":google.golang.org__grpc__internal__buffer",
     ],
 )
 
@@ -7507,7 +8760,7 @@ go_module(
     install = ["internal/mem"],
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__grpc__internal"],
+    deps = [":google.golang.org__grpc__internal"],
 )
 
 go_module(
@@ -7562,13 +8815,13 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__grpclog",
+        ":google.golang.org__grpc__internal__envconfig",
+        ":google.golang.org__grpc__internal__proxyattributes",
         ":google.golang.org__grpc__internal__transport",
         ":google.golang.org__grpc__internal__transport__networktype",
         ":google.golang.org__grpc__resolver",
         ":google.golang.org__grpc__serviceconfig",
-        "//third_party/go:google.golang.org__grpc__grpclog",
-        "//third_party/go:google.golang.org__grpc__internal__envconfig",
-        "//third_party/go:google.golang.org__grpc__internal__proxyattributes",
     ],
 )
 
@@ -7579,13 +8832,13 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__balancer__grpclb__state",
+        ":google.golang.org__grpc__grpclog",
+        ":google.golang.org__grpc__internal__backoff",
+        ":google.golang.org__grpc__internal__envconfig",
         ":google.golang.org__grpc__internal__resolver__dns__internal",
         ":google.golang.org__grpc__resolver",
         ":google.golang.org__grpc__serviceconfig",
-        "//third_party/go:google.golang.org__grpc__balancer__grpclb__state",
-        "//third_party/go:google.golang.org__grpc__grpclog",
-        "//third_party/go:google.golang.org__grpc__internal__backoff",
-        "//third_party/go:google.golang.org__grpc__internal__envconfig",
     ],
 )
 
@@ -7626,10 +8879,10 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__balancer",
+        ":google.golang.org__grpc__codes",
+        ":google.golang.org__grpc__grpclog",
         ":google.golang.org__grpc__serviceconfig",
-        "//third_party/go:google.golang.org__grpc__balancer",
-        "//third_party/go:google.golang.org__grpc__codes",
-        "//third_party/go:google.golang.org__grpc__grpclog",
     ],
 )
 
@@ -7640,9 +8893,9 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__experimental__stats",
+        ":google.golang.org__grpc__internal",
         ":google.golang.org__grpc__stats",
-        "//third_party/go:google.golang.org__grpc__experimental__stats",
-        "//third_party/go:google.golang.org__grpc__internal",
     ],
 )
 
@@ -7653,10 +8906,10 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__codes",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__protoadapt",
         ":google.golang.org__protobuf__types__known__anypb",
-        "//third_party/go:google.golang.org__grpc__codes",
         "//third_party/proto:google__rpc__status",
     ],
 )
@@ -7667,11 +8920,11 @@ go_module(
     install = ["internal/syscall"],
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__grpc__grpclog"] + select({
+    deps = [":google.golang.org__grpc__grpclog"] + select({
         ":__config_darwin_amd64": [],
         ":__config_darwin_arm64": [],
-        ":__config_linux_amd64": ["//third_party/go:golang.org__x__sys__unix"],
-        ":__config_linux_arm64": ["//third_party/go:golang.org__x__sys__unix"],
+        ":__config_linux_amd64": [":golang.org__x__sys__unix"],
+        ":__config_linux_arm64": [":golang.org__x__sys__unix"],
         "default": [],
     }),
 )
@@ -7683,6 +8936,25 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":golang.org__x__net__http2",
+        ":golang.org__x__net__http2__hpack",
+        ":google.golang.org__grpc__codes",
+        ":google.golang.org__grpc__credentials",
+        ":google.golang.org__grpc__grpclog",
+        ":google.golang.org__grpc__internal",
+        ":google.golang.org__grpc__internal__channelz",
+        ":google.golang.org__grpc__internal__credentials",
+        ":google.golang.org__grpc__internal__envconfig",
+        ":google.golang.org__grpc__internal__grpclog",
+        ":google.golang.org__grpc__internal__grpcsync",
+        ":google.golang.org__grpc__internal__grpcutil",
+        ":google.golang.org__grpc__internal__mem",
+        ":google.golang.org__grpc__internal__metadata",
+        ":google.golang.org__grpc__internal__pretty",
+        ":google.golang.org__grpc__internal__proxyattributes",
+        ":google.golang.org__grpc__internal__stats",
+        ":google.golang.org__grpc__internal__status",
+        ":google.golang.org__grpc__internal__syscall",
         ":google.golang.org__grpc__internal__transport__internal",
         ":google.golang.org__grpc__internal__transport__networktype",
         ":google.golang.org__grpc__internal__transport__readyreader",
@@ -7695,25 +8967,6 @@ go_module(
         ":google.golang.org__grpc__status",
         ":google.golang.org__grpc__tap",
         ":google.golang.org__protobuf__proto",
-        "//third_party/go:golang.org__x__net__http2",
-        "//third_party/go:golang.org__x__net__http2__hpack",
-        "//third_party/go:google.golang.org__grpc__codes",
-        "//third_party/go:google.golang.org__grpc__credentials",
-        "//third_party/go:google.golang.org__grpc__grpclog",
-        "//third_party/go:google.golang.org__grpc__internal",
-        "//third_party/go:google.golang.org__grpc__internal__channelz",
-        "//third_party/go:google.golang.org__grpc__internal__credentials",
-        "//third_party/go:google.golang.org__grpc__internal__envconfig",
-        "//third_party/go:google.golang.org__grpc__internal__grpclog",
-        "//third_party/go:google.golang.org__grpc__internal__grpcsync",
-        "//third_party/go:google.golang.org__grpc__internal__grpcutil",
-        "//third_party/go:google.golang.org__grpc__internal__mem",
-        "//third_party/go:google.golang.org__grpc__internal__metadata",
-        "//third_party/go:google.golang.org__grpc__internal__pretty",
-        "//third_party/go:google.golang.org__grpc__internal__proxyattributes",
-        "//third_party/go:google.golang.org__grpc__internal__stats",
-        "//third_party/go:google.golang.org__grpc__internal__status",
-        "//third_party/go:google.golang.org__grpc__internal__syscall",
     ],
 )
 
@@ -7760,8 +9013,8 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__grpc__internal",
-        "//third_party/go:google.golang.org__grpc__internal__mem",
+        ":google.golang.org__grpc__internal",
+        ":google.golang.org__grpc__internal__mem",
     ],
 )
 
@@ -7771,7 +9024,7 @@ go_module(
     install = ["metadata"],
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__grpc__internal"],
+    deps = [":google.golang.org__grpc__internal"],
 )
 
 go_module(
@@ -7780,7 +9033,7 @@ go_module(
     install = ["peer"],
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__grpc__credentials"],
+    deps = [":google.golang.org__grpc__credentials"],
 )
 
 go_module(
@@ -7790,13 +9043,13 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc",
         ":google.golang.org__grpc__reflection__grpc_reflection_v1",
         ":google.golang.org__grpc__reflection__grpc_reflection_v1alpha",
         ":google.golang.org__grpc__reflection__internal",
         ":google.golang.org__protobuf__reflect__protodesc",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
-        "//third_party/go:google.golang.org__grpc",
     ],
 )
 
@@ -7807,11 +9060,11 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc",
+        ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__status",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__runtime__protoimpl",
-        "//third_party/go:google.golang.org__grpc",
-        "//third_party/go:google.golang.org__grpc__codes",
     ],
 )
 
@@ -7822,11 +9075,11 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc",
+        ":google.golang.org__grpc__codes",
         ":google.golang.org__grpc__status",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__runtime__protoimpl",
-        "//third_party/go:google.golang.org__grpc",
-        "//third_party/go:google.golang.org__grpc__codes",
     ],
 )
 
@@ -7837,15 +9090,15 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc",
+        ":google.golang.org__grpc__codes",
+        ":google.golang.org__grpc__reflection__grpc_reflection_v1",
+        ":google.golang.org__grpc__reflection__grpc_reflection_v1alpha",
         ":google.golang.org__grpc__status",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__reflect__protodesc",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
-        "//third_party/go:google.golang.org__grpc",
-        "//third_party/go:google.golang.org__grpc__codes",
-        "//third_party/go:google.golang.org__grpc__reflection__grpc_reflection_v1",
-        "//third_party/go:google.golang.org__grpc__reflection__grpc_reflection_v1alpha",
     ],
 )
 
@@ -7856,11 +9109,11 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__grpc__attributes",
+        ":google.golang.org__grpc__credentials",
+        ":google.golang.org__grpc__experimental__stats",
+        ":google.golang.org__grpc__internal",
         ":google.golang.org__grpc__serviceconfig",
-        "//third_party/go:google.golang.org__grpc__attributes",
-        "//third_party/go:google.golang.org__grpc__credentials",
-        "//third_party/go:google.golang.org__grpc__experimental__stats",
-        "//third_party/go:google.golang.org__grpc__internal",
     ],
 )
 
@@ -7871,8 +9124,8 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__grpc__internal__resolver__dns",
-        "//third_party/go:google.golang.org__grpc__resolver",
+        ":google.golang.org__grpc__internal__resolver__dns",
+        ":google.golang.org__grpc__resolver",
     ],
 )
 
@@ -7891,7 +9144,7 @@ go_module(
     install = ["stats"],
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__grpc__metadata"],
+    deps = [":google.golang.org__grpc__metadata"],
 )
 
 go_module(
@@ -7901,8 +9154,8 @@ go_module(
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__grpc__codes",
-        "//third_party/go:google.golang.org__grpc__internal__status",
+        ":google.golang.org__grpc__codes",
+        ":google.golang.org__grpc__internal__status",
         "//third_party/proto:google__rpc__status",
     ],
 )
@@ -7913,7 +9166,7 @@ go_module(
     install = ["tap"],
     module = "google.golang.org/grpc",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__grpc__metadata"],
+    deps = [":google.golang.org__grpc__metadata"],
 )
 
 go_module(
@@ -8071,9 +9324,9 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__internal__detrand",
         ":google.golang.org__protobuf__internal__errors",
         ":google.golang.org__protobuf__internal__strs",
-        "//third_party/go:google.golang.org__protobuf__internal__detrand",
     ],
 )
 
@@ -8084,9 +9337,9 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__encoding__protowire",
         ":google.golang.org__protobuf__internal__errors",
         ":google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__encoding__protowire",
     ],
 )
 
@@ -8097,10 +9350,10 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__internal__encoding__defval",
         ":google.golang.org__protobuf__internal__filedesc",
         ":google.golang.org__protobuf__internal__strs",
         ":google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__internal__encoding__defval",
     ],
 )
 
@@ -8111,10 +9364,10 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__internal__detrand",
         ":google.golang.org__protobuf__internal__errors",
         ":google.golang.org__protobuf__internal__flags",
         ":google.golang.org__protobuf__internal__strs",
-        "//third_party/go:google.golang.org__protobuf__internal__detrand",
     ],
 )
 
@@ -8124,7 +9377,7 @@ go_module(
     install = ["internal/errors"],
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:google.golang.org__protobuf__internal__detrand"],
+    deps = [":google.golang.org__protobuf__internal__detrand"],
 )
 
 go_module(
@@ -8134,19 +9387,19 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__encoding__protowire",
+        ":google.golang.org__protobuf__internal__descfmt",
+        ":google.golang.org__protobuf__internal__descopts",
+        ":google.golang.org__protobuf__internal__editiondefaults",
+        ":google.golang.org__protobuf__internal__encoding__defval",
+        ":google.golang.org__protobuf__internal__encoding__messageset",
+        ":google.golang.org__protobuf__internal__errors",
         ":google.golang.org__protobuf__internal__genid",
         ":google.golang.org__protobuf__internal__pragma",
         ":google.golang.org__protobuf__internal__strs",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
-        "//third_party/go:google.golang.org__protobuf__encoding__protowire",
-        "//third_party/go:google.golang.org__protobuf__internal__descfmt",
-        "//third_party/go:google.golang.org__protobuf__internal__descopts",
-        "//third_party/go:google.golang.org__protobuf__internal__editiondefaults",
-        "//third_party/go:google.golang.org__protobuf__internal__encoding__defval",
-        "//third_party/go:google.golang.org__protobuf__internal__encoding__messageset",
-        "//third_party/go:google.golang.org__protobuf__internal__errors",
     ],
 )
 
@@ -8157,11 +9410,11 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__internal__descopts",
+        ":google.golang.org__protobuf__internal__filedesc",
         ":google.golang.org__protobuf__internal__impl",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
-        "//third_party/go:google.golang.org__protobuf__internal__descopts",
-        "//third_party/go:google.golang.org__protobuf__internal__filedesc",
     ],
 )
 
@@ -8190,6 +9443,16 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__encoding__prototext",
+        ":google.golang.org__protobuf__encoding__protowire",
+        ":google.golang.org__protobuf__internal__descopts",
+        ":google.golang.org__protobuf__internal__detrand",
+        ":google.golang.org__protobuf__internal__encoding__messageset",
+        ":google.golang.org__protobuf__internal__encoding__tag",
+        ":google.golang.org__protobuf__internal__errors",
+        ":google.golang.org__protobuf__internal__filedesc",
+        ":google.golang.org__protobuf__internal__flags",
+        ":google.golang.org__protobuf__internal__genid",
         ":google.golang.org__protobuf__internal__order",
         ":google.golang.org__protobuf__internal__pragma",
         ":google.golang.org__protobuf__internal__protolazy",
@@ -8198,16 +9461,6 @@ go_module(
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
         ":google.golang.org__protobuf__runtime__protoiface",
-        "//third_party/go:google.golang.org__protobuf__encoding__prototext",
-        "//third_party/go:google.golang.org__protobuf__encoding__protowire",
-        "//third_party/go:google.golang.org__protobuf__internal__descopts",
-        "//third_party/go:google.golang.org__protobuf__internal__detrand",
-        "//third_party/go:google.golang.org__protobuf__internal__encoding__messageset",
-        "//third_party/go:google.golang.org__protobuf__internal__encoding__tag",
-        "//third_party/go:google.golang.org__protobuf__internal__errors",
-        "//third_party/go:google.golang.org__protobuf__internal__filedesc",
-        "//third_party/go:google.golang.org__protobuf__internal__flags",
-        "//third_party/go:google.golang.org__protobuf__internal__genid",
     ],
 )
 
@@ -8218,13 +9471,13 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__encoding__protowire",
+        ":google.golang.org__protobuf__internal__detrand",
+        ":google.golang.org__protobuf__internal__genid",
         ":google.golang.org__protobuf__internal__order",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
-        "//third_party/go:google.golang.org__protobuf__encoding__protowire",
-        "//third_party/go:google.golang.org__protobuf__internal__detrand",
-        "//third_party/go:google.golang.org__protobuf__internal__genid",
     ],
 )
 
@@ -8253,8 +9506,8 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__encoding__protowire",
         ":google.golang.org__protobuf__runtime__protoiface",
-        "//third_party/go:google.golang.org__protobuf__encoding__protowire",
     ],
 )
 
@@ -8274,8 +9527,8 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__internal__flags",
         ":google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__internal__flags",
     ],
 )
 
@@ -8295,17 +9548,17 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__encoding__protowire",
+        ":google.golang.org__protobuf__internal__encoding__messageset",
+        ":google.golang.org__protobuf__internal__errors",
+        ":google.golang.org__protobuf__internal__flags",
+        ":google.golang.org__protobuf__internal__genid",
+        ":google.golang.org__protobuf__internal__order",
+        ":google.golang.org__protobuf__internal__pragma",
+        ":google.golang.org__protobuf__internal__strs",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
         ":google.golang.org__protobuf__runtime__protoiface",
-        "//third_party/go:google.golang.org__protobuf__encoding__protowire",
-        "//third_party/go:google.golang.org__protobuf__internal__encoding__messageset",
-        "//third_party/go:google.golang.org__protobuf__internal__errors",
-        "//third_party/go:google.golang.org__protobuf__internal__flags",
-        "//third_party/go:google.golang.org__protobuf__internal__genid",
-        "//third_party/go:google.golang.org__protobuf__internal__order",
-        "//third_party/go:google.golang.org__protobuf__internal__pragma",
-        "//third_party/go:google.golang.org__protobuf__internal__strs",
     ],
 )
 
@@ -8316,9 +9569,9 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__runtime__protoiface",
         ":google.golang.org__protobuf__runtime__protoimpl",
-        "//third_party/go:google.golang.org__protobuf__proto",
     ],
 )
 
@@ -8329,21 +9582,21 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__encoding__protowire",
+        ":google.golang.org__protobuf__internal__editiondefaults",
+        ":google.golang.org__protobuf__internal__editionssupport",
+        ":google.golang.org__protobuf__internal__encoding__defval",
+        ":google.golang.org__protobuf__internal__errors",
+        ":google.golang.org__protobuf__internal__filedesc",
+        ":google.golang.org__protobuf__internal__flags",
+        ":google.golang.org__protobuf__internal__genid",
+        ":google.golang.org__protobuf__internal__pragma",
+        ":google.golang.org__protobuf__internal__strs",
+        ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
         ":google.golang.org__protobuf__types__descriptorpb",
         ":google.golang.org__protobuf__types__gofeaturespb",
-        "//third_party/go:google.golang.org__protobuf__encoding__protowire",
-        "//third_party/go:google.golang.org__protobuf__internal__editiondefaults",
-        "//third_party/go:google.golang.org__protobuf__internal__editionssupport",
-        "//third_party/go:google.golang.org__protobuf__internal__encoding__defval",
-        "//third_party/go:google.golang.org__protobuf__internal__errors",
-        "//third_party/go:google.golang.org__protobuf__internal__filedesc",
-        "//third_party/go:google.golang.org__protobuf__internal__flags",
-        "//third_party/go:google.golang.org__protobuf__internal__genid",
-        "//third_party/go:google.golang.org__protobuf__internal__pragma",
-        "//third_party/go:google.golang.org__protobuf__internal__strs",
-        "//third_party/go:google.golang.org__protobuf__proto",
     ],
 )
 
@@ -8354,9 +9607,9 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__internal__encoding__text",
+        ":google.golang.org__protobuf__internal__msgfmt",
         ":google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__internal__encoding__text",
-        "//third_party/go:google.golang.org__protobuf__internal__msgfmt",
     ],
 )
 
@@ -8367,12 +9620,12 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
+        ":google.golang.org__protobuf__internal__genid",
+        ":google.golang.org__protobuf__internal__order",
+        ":google.golang.org__protobuf__proto",
+        ":google.golang.org__protobuf__reflect__protopath",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
-        "//third_party/go:google.golang.org__protobuf__internal__genid",
-        "//third_party/go:google.golang.org__protobuf__internal__order",
-        "//third_party/go:google.golang.org__protobuf__proto",
-        "//third_party/go:google.golang.org__protobuf__reflect__protopath",
     ],
 )
 
@@ -8383,8 +9636,8 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__encoding__protowire",
-        "//third_party/go:google.golang.org__protobuf__internal__pragma",
+        ":google.golang.org__protobuf__encoding__protowire",
+        ":google.golang.org__protobuf__internal__pragma",
     ],
 )
 
@@ -8395,10 +9648,10 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__internal__encoding__messageset",
-        "//third_party/go:google.golang.org__protobuf__internal__errors",
-        "//third_party/go:google.golang.org__protobuf__internal__flags",
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__internal__encoding__messageset",
+        ":google.golang.org__protobuf__internal__errors",
+        ":google.golang.org__protobuf__internal__flags",
+        ":google.golang.org__protobuf__reflect__protoreflect",
     ],
 )
 
@@ -8409,8 +9662,8 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__internal__pragma",
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__internal__pragma",
+        ":google.golang.org__protobuf__reflect__protoreflect",
     ],
 )
 
@@ -8421,11 +9674,11 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__internal__filedesc",
-        "//third_party/go:google.golang.org__protobuf__internal__filetype",
-        "//third_party/go:google.golang.org__protobuf__internal__impl",
-        "//third_party/go:google.golang.org__protobuf__internal__protolazy",
-        "//third_party/go:google.golang.org__protobuf__internal__version",
+        ":google.golang.org__protobuf__internal__filedesc",
+        ":google.golang.org__protobuf__internal__filetype",
+        ":google.golang.org__protobuf__internal__impl",
+        ":google.golang.org__protobuf__internal__protolazy",
+        ":google.golang.org__protobuf__internal__version",
     ],
 )
 
@@ -8436,8 +9689,8 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__runtime__protoimpl",
+        ":google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__runtime__protoimpl",
     ],
 )
 
@@ -8448,11 +9701,11 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__internal__errors",
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__reflect__protoregistry",
-        "//third_party/go:google.golang.org__protobuf__runtime__protoiface",
-        "//third_party/go:google.golang.org__protobuf__runtime__protoimpl",
+        ":google.golang.org__protobuf__internal__errors",
+        ":google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__reflect__protoregistry",
+        ":google.golang.org__protobuf__runtime__protoiface",
+        ":google.golang.org__protobuf__runtime__protoimpl",
     ],
 )
 
@@ -8463,9 +9716,9 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__runtime__protoimpl",
-        "//third_party/go:google.golang.org__protobuf__types__descriptorpb",
+        ":google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__runtime__protoimpl",
+        ":google.golang.org__protobuf__types__descriptorpb",
     ],
 )
 
@@ -8476,10 +9729,10 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__proto",
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__reflect__protoregistry",
-        "//third_party/go:google.golang.org__protobuf__runtime__protoimpl",
+        ":google.golang.org__protobuf__proto",
+        ":google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__reflect__protoregistry",
+        ":google.golang.org__protobuf__runtime__protoimpl",
     ],
 )
 
@@ -8490,8 +9743,8 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__runtime__protoimpl",
+        ":google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__runtime__protoimpl",
     ],
 )
 
@@ -8502,8 +9755,8 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__runtime__protoimpl",
+        ":google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__runtime__protoimpl",
     ],
 )
 
@@ -8514,9 +9767,9 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__proto",
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__runtime__protoimpl",
+        ":google.golang.org__protobuf__proto",
+        ":google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__runtime__protoimpl",
     ],
 )
 
@@ -8527,9 +9780,9 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__encoding__protojson",
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__runtime__protoimpl",
+        ":google.golang.org__protobuf__encoding__protojson",
+        ":google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__runtime__protoimpl",
     ],
 )
 
@@ -8540,8 +9793,8 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__runtime__protoimpl",
+        ":google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__runtime__protoimpl",
     ],
 )
 
@@ -8552,8 +9805,8 @@ go_module(
     module = "google.golang.org/protobuf",
     visibility = ["PUBLIC"],
     deps = [
-        "//third_party/go:google.golang.org__protobuf__reflect__protoreflect",
-        "//third_party/go:google.golang.org__protobuf__runtime__protoimpl",
+        ":google.golang.org__protobuf__reflect__protoreflect",
+        ":google.golang.org__protobuf__runtime__protoimpl",
     ],
 )
 
@@ -8605,5 +9858,5 @@ go_module(
     install = ["."],
     module = "sigs.k8s.io/yaml",
     visibility = ["PUBLIC"],
-    deps = ["//third_party/go:go.yaml.in__yaml__v2"],
+    deps = [":go.yaml.in__yaml__v2"],
 )
