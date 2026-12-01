@@ -86,8 +86,8 @@ tools and reasoning effort they were launched with.
 ```bash
 plz build //...   # build
 plz test //...    # test
-plz lint          # codegen → genproto/, wollemi, gofmt, buf
-plz tidy          # go mod tidy + refetch third_party/go, then lint
+plz lint          # codegen → genproto/, BUILD deps, gofmt, buf (core's niwa)
+plz tidy          # go mod tidy + regenerate third_party/go, then lint
 ```
 
 Generated code under `genproto/` is committed so `go build` works without

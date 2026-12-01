@@ -1,0 +1,5 @@
+# Scene data the screenshots read and edit, not a Go package to build.
+filegroup(
+    name = "session",
+    srcs = ["review.go"],
+)

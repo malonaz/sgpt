@@ -18,7 +18,7 @@ plugin_repo(
 plugin_repo(
     name = "proto",
     owner = "malonaz",
-    revision = "2ffe6543896b6ba770d840cd0adc464cedf432db",
+    revision = "00f6e759abbc0aa057084cbc243d206f2de1b609",
 )
 
 plugin_repo(
