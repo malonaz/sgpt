@@ -8,7 +8,7 @@ path = /bin:/usr/bin:/usr/local/bin:/opt/homebrew/opt/postgresql@13/bin:/opt/hom
 
 [buildconfig]
 ;; Tracks the core revision.
-core-revision = eb76cde25e5a0a1167440f13b36bbab3a73ded77
+core-revision = 5d0c1d2f61e809c8e5f733eb89392ea11d26b61a
 
 [sandbox ]
 test = false
