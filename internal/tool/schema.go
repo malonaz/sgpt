@@ -1,7 +1,6 @@
 package tool
 
 import (
-	"context"
 	"fmt"
 	"maps"
 	"sync"
@@ -12,7 +11,6 @@ import (
 	"github.com/malonaz/core/go/pbutil/pbjson"
 	"github.com/malonaz/core/go/pbutil/pbreflection"
 	"github.com/malonaz/sgpt/genproto/sgpt/v1/descriptor"
-	"google.golang.org/grpc/reflection"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protodesc"
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -48,22 +46,11 @@ func loadSchema() (*pbreflection.Schema, error) {
 	if err != nil {
 		return nil, fmt.Errorf("building file registry: %w", err)
 	}
-	types, err := pbreflection.NewTypesFromFiles(files)
+	schema, err := pbreflection.NewSchema(files, []string{toolServiceFullName})
 	if err != nil {
-		return nil, fmt.Errorf("building type registry: %w", err)
+		return nil, fmt.Errorf("building schema: %w", err)
 	}
-	serviceInfoProvider, err := pbreflection.NewServiceInfoProvider(files, []string{toolServiceFullName})
-	if err != nil {
-		return nil, fmt.Errorf("building service info provider: %w", err)
-	}
-	// In-proc reflection server over the embedded descriptors — same path the
-	// ai_engine uses for --file-descriptor-set, no network involved.
-	reflectionClient := pbreflection.NewServerReflectionClientInProc(reflection.ServerOptions{
-		Services:           serviceInfoProvider,
-		ExtensionResolver:  types,
-		DescriptorResolver: files,
-	})
-	return pbreflection.ResolveSchema(context.Background(), reflectionClient)
+	return schema, schema.Validate()
 }
 
 // MustBuildTool builds a tool definition from a ToolService method: the JSON
