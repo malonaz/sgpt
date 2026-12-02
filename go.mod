@@ -12,7 +12,7 @@ require (
 	github.com/bazelbuild/buildtools v0.0.0-20250930140053-2eb4fccefb52
 	github.com/charmbracelet/x/ansi v0.11.7
 	github.com/golang/protobuf v1.5.4
-	github.com/malonaz/core v0.0.0-20261201231901-eb76cde25e5a
+	github.com/malonaz/core v0.0.0-20261202000840-5d0c1d2f61e8
 	github.com/pkg/errors v0.9.1
 	github.com/scylladb/go-set v1.0.2
 	github.com/spf13/cobra v1.10.2

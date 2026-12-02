@@ -4398,7 +4398,7 @@ go_mod_download(
     name = "github.com__malonaz__core",
     _tag = "download",
     module = "github.com/malonaz/core",
-    version = "v0.0.0-20261201231901-eb76cde25e5a",
+    version = "v0.0.0-20261202000840-5d0c1d2f61e8",
     visibility = ["PUBLIC"],
 )
 
@@ -4946,7 +4946,6 @@ go_module(
         ":go.einride.tech__aip__pagination",
         ":go.einride.tech__aip__resourcename",
         ":google.golang.org__grpc",
-        ":google.golang.org__protobuf__internal__strs",
         ":google.golang.org__protobuf__proto",
         ":google.golang.org__protobuf__reflect__protoreflect",
         ":google.golang.org__protobuf__reflect__protoregistry",
